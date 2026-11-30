@@ -1,0 +1,163 @@
+{%- assign cc_m1 = product.media[0].preview_image -%}
+{%- assign cc_m2 = product.media[1].preview_image -%}
+<style>
+.cc-wrap{font-family:'DM Sans',sans-serif;color:#3a3a3a;letter-spacing:.3px;background:#fafbfd}
+.cc-sec{max-width:1100px;margin:0 auto;padding:56px 20px}
+.cc-sec--narrow{max-width:760px}
+.cc-h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:#1f2433;font-size:40px;line-height:1.12;letter-spacing:-.4px;margin:0 0 18px}
+.cc-p{font-size:16px;line-height:1.65;margin:0 0 14px}
+.cc-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.cc-img{width:100%;height:auto;display:block;border-radius:16px}
+.cc-btn{display:inline-block;background:#6c7ba2;color:#fff!important;text-decoration:none;border:0;border-radius:999px;padding:15px 34px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;margin-top:10px}
+.cc-btn:hover{background:#59678c}
+.cc-steps{list-style:none;margin:0 0 10px;padding:0}
+.cc-steps li{display:grid;grid-template-columns:36px 1fr;gap:4px 10px;margin:0 0 20px}
+.cc-steps .n{font-family:'DM Sans',sans-serif;font-size:24px;color:#6c7ba2;line-height:1.2}
+.cc-steps h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:22px;color:#1f2433;margin:0 0 4px}
+.cc-steps p{grid-column:2;margin:0;font-size:16px;line-height:1.6}
+.cc-panel{background:#eef0f7;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.cc-pill{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:16px 18px;font-weight:500;color:#1f2433}
+.cc-pill b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#6c7ba2;color:#fff;font-size:13px;flex:0 0 26px}
+.cc-feat{list-style:none;margin:0 0 8px;padding:0}
+.cc-feat li{display:grid;grid-template-columns:28px 1fr;gap:2px 10px;margin:0 0 16px}
+.cc-feat svg{width:22px;height:22px;margin-top:1px}
+.cc-feat strong{display:block;color:#1f2433;font-size:16px}
+.cc-feat span{grid-column:2;font-size:14px;line-height:1.5;color:#555}
+.cc-ul{position:relative;display:inline-block}
+.cc-ul:after{content:"";position:absolute;left:-2%;right:-2%;bottom:-6px;height:8px;border-bottom:2px solid #6c7ba2;border-radius:0 0 60% 40%}
+.cc-table{border:1px solid #6c7ba2;border-radius:10px;overflow:hidden;background:#eef0f7}
+.cc-row{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border-top:1px solid #d6dbea;font-size:15px}
+.cc-row:first-child{border-top:0}
+.cc-row span:first-child{display:flex;align-items:center;gap:8px;color:#1f2433}
+.cc-row span:last-child{color:#555;text-align:right}
+.cc-row svg{width:16px;height:16px;flex:0 0 16px}
+.cc-note{display:flex;gap:16px;align-items:flex-start;background:#eef0f7;border:1px solid #d6dbea;border-radius:12px;padding:20px 22px}
+.cc-note svg{flex:0 0 34px;width:34px;height:34px}
+.cc-note h3{margin:0 0 4px;color:#6c7ba2;font-size:18px;font-weight:700}
+.cc-note p{margin:0;font-size:14px;line-height:1.55}
+.cc-faq details{border-top:1px solid #e3e5ec}
+.cc-faq details:last-child{border-bottom:1px solid #e3e5ec}
+.cc-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 2px;font-size:16px;color:#1f2433}
+.cc-faq summary::-webkit-details-marker{display:none}
+.cc-faq summary:after{content:"+";color:#6c7ba2;font-size:20px;line-height:1}
+.cc-faq details[open] summary:after{content:"\2013"}
+.cc-faq details p{margin:0 0 16px;font-size:15px;line-height:1.6;color:#555}
+.cc-cta{background:#eef0f7;text-align:center}
+.cc-cta .cc-p{color:#555}
+.cc-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;padding:22px 20px;background:#eef0f7;border-top:1px solid #dfe3ef;font-size:14px;color:#1f2433}
+.cc-strip span{display:inline-flex;align-items:center;gap:8px}
+.cc-strip svg{width:20px;height:20px}
+@media(max-width:749px){
+.cc-sec{padding:40px 18px}
+.cc-h2{font-size:32px}
+.cc-grid{grid-template-columns:1fr;gap:28px}
+.cc-grid--rev > :first-child{order:2}
+.cc-center-m{text-align:center}
+.cc-strip{gap:12px 22px;justify-content:flex-start}
+.cc-strip span{width:calc(50% - 12px)}
+}
+</style>
+<div class="cc-wrap">
+
+  <section class="cc-sec">
+    <div class="cc-grid">
+      <div>
+        <h2 class="cc-h2">Three steps, start to finish.</h2>
+        <ol class="cc-steps">
+          <li><span class="n">1</span><h3>Pick your speed.</h3><p>Choose from 9 adjustable vibration speeds. Start on a low one and work up.</p></li>
+          <li><span class="n">2</span><h3>Glide across your scalp.</h3><p>The brush-style head with finger-shaped nodes moves side to side, up to <strong>2,400 RPM</strong>.</p></li>
+          <li><span class="n">3</span><h3>Add the red light.</h3><p>Use the <strong>660 nm red-light</strong> feature while you massage.</p></li>
+        </ol>
+        <div class="cc-center-m"><a href="#" class="cc-btn cc-top">Start my routine</a></div>
+      </div>
+      <div class="cc-panel">
+        <div class="cc-pill"><b>1</b>Choose 1 of 9 speeds</div>
+        <div class="cc-pill"><b>2</b>Side-to-side, up to 2,400 RPM</div>
+        <div class="cc-pill"><b>3</b>660 nm red light</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cc-sec">
+    <div class="cc-grid">
+      <div>{%- if cc_m2 -%}<img class="cc-img" src="{{ cc_m2 | image_url: width: 1100 }}" alt="{{ cc_m2.alt | escape }}" width="1024" height="1024" loading="lazy">{%- endif -%}</div>
+      <div>
+        <h2 class="cc-h2">A massager that glides, not spins</h2>
+        <p class="cc-p">The Calm Crown is a <strong>cordless, handheld</strong> head massager. Its brush-style head has finger-shaped nodes that vibrate <strong>side to side</strong> instead of rotating.</p>
+        <p class="cc-p">Pick from <strong>9 adjustable speeds</strong>, up to 2,400 RPM, and switch on the 660 nm red-light feature as you go.</p>
+        <p class="cc-p">When you're done, the head is <strong>washable</strong>, and the included storage bag keeps it together between uses.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cc-sec">
+    <div class="cc-grid cc-grid--rev">
+      <div>
+        <h2 class="cc-h2">Everything in <span class="cc-ul">one handheld</span></h2>
+        <ul class="cc-feat">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M7 8l-3 4 3 4M17 8l3 4-3 4"/></svg><strong>Side-to-side vibration, up to 2,400 RPM</strong><span>Horizontal movement from a brush-style head with finger-shaped nodes.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><strong>660 nm red-light feature</strong><span>Built into the massager head.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V14M9 20V10M14 20V6M19 20V3"/></svg><strong>9 adjustable speeds</strong><span>Choose the vibration speed that suits you.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg><strong>Washable head</strong><span>Rinse the head clean after use.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><strong>Cordless, with storage bag</strong><span>A handheld design and a bag to keep it in.</span></li>
+        </ul>
+        <div class="cc-center-m"><a href="#" class="cc-btn cc-top">Get the Calm Crown</a></div>
+      </div>
+      <div>{%- if cc_m1 -%}<img class="cc-img" src="{{ cc_m1 | image_url: width: 1100 }}" alt="{{ cc_m1.alt | escape }}" width="1100" height="1100" loading="lazy">{%- endif -%}</div>
+    </div>
+  </section>
+
+  <section class="cc-sec cc-sec--narrow">
+    <h2 class="cc-h2">The Calm Crown <span class="cc-ul">at a glance</span></h2>
+    <div class="cc-table">
+      {%- assign cc_check = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#6c7ba2" stroke-width="1.5"/><path d="M6.3 10.2l2.4 2.3 5-5" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' -%}
+      <div class="cc-row"><span>{{ cc_check }}Movement</span><span>Side to side (horizontal)</span></div>
+      <div class="cc-row"><span>{{ cc_check }}Top speed</span><span>Up to 2,400 RPM</span></div>
+      <div class="cc-row"><span>{{ cc_check }}Speed settings</span><span>9 adjustable</span></div>
+      <div class="cc-row"><span>{{ cc_check }}Red light</span><span>660 nm</span></div>
+      <div class="cc-row"><span>{{ cc_check }}Head</span><span>Brush-style, finger-shaped nodes, washable</span></div>
+      <div class="cc-row"><span>{{ cc_check }}Power</span><span>Cordless</span></div>
+      <div class="cc-row"><span>{{ cc_check }}Included</span><span>Storage bag</span></div>
+    </div>
+  </section>
+
+  <section class="cc-sec cc-sec--narrow">
+    <div class="cc-note">
+      <svg viewBox="0 0 34 34" fill="none" stroke="#6c7ba2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3.6 2.6 4.4-.3 1.4 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.4 4.2-4.4-.3L17 32l-3.6-2.6-4.4.3-1.4-4.2-3.6-2.6 1.4-4.2-1.4-4.2 3.6-2.6 1.4-4.2 4.4.3z"/><path d="M12 17.2l3.4 3.2 6.6-6.8"/></svg>
+      <div><h3>30-day returns</h3><p>Free shipping on your order. Eligible items can be returned within 30 days for store credit equal to the amount you paid.</p></div>
+    </div>
+  </section>
+
+  <section class="cc-sec cc-sec--narrow cc-faq">
+    <h2 class="cc-h2">Questions</h2>
+    <details><summary>Is it cordless?</summary><p>Yes. The Calm Crown is a cordless, handheld head massager.</p></details>
+    <details><summary>How fast does it go?</summary><p>It has 9 adjustable vibration speeds, up to 2,400 RPM.</p></details>
+    <details><summary>Does the head spin?</summary><p>No. The head vibrates side to side (horizontally) instead of rotating.</p></details>
+    <details><summary>What does the head look like?</summary><p>It's brush-style, with finger-shaped nodes.</p></details>
+    <details><summary>What is the red-light feature?</summary><p>The massager has a 660 nm red-light feature.</p></details>
+    <details><summary>Can I clean the head?</summary><p>Yes, the head is washable.</p></details>
+    <details><summary>What comes with it?</summary><p>The Calm Crown massager and a storage bag.</p></details>
+    <details><summary>How long does shipping take?</summary><p>Estimated delivery is 6 to 8 days.</p></details>
+    <details><summary>What if it's not for me?</summary><p>Eligible items can be returned within 30 days for store credit equal to the amount you paid.</p></details>
+  </section>
+
+  <section class="cc-sec cc-cta" style="max-width:none">
+    <h2 class="cc-h2">Meet the Calm Crown.</h2>
+    <p class="cc-p">Cordless. 9 speeds. 660 nm red light.</p>
+    <a href="#" class="cc-btn cc-top">Get Calm Crown for {{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }}</a>
+  </section>
+  <div class="cc-strip">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>Free shipping</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Delivery in 6–8 days</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>30-day returns</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout</span>
+  </div>
+</div>
+<script>
+(function(){
+  document.querySelectorAll('.cc-top').forEach(function(a){
+    if(a.__cc)return;a.__cc=1;
+    a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector('.product__info-wrapper')||document.body;t.scrollIntoView({behavior:'smooth',block:'start'})});
+  });
+})();
+</script>

@@ -1,0 +1,251 @@
+{
+  "sections": {
+    "related-products": {
+      "type": "related-products",
+      "disabled": true,
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 28
+      }
+    },
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "text_size": "h2",
+            "title_alignment": "left",
+            "uppercase_title": false,
+            "margin_top": 0,
+            "margin_bottom": 6
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "layout": "price_first",
+            "price_color": "accent-1",
+            "compare_price_color": "accent-1",
+            "hide_sale_badge": false,
+            "margin_top": 6,
+            "margin_bottom": 0
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_types": "swatches, pills",
+            "custom_labels": "[name]",
+            "swatches_custom_colors": "image_alt",
+            "swatches_custom_colors_list": "#000000, #D1DD1D, #0000FF, #FFCC00",
+            "margin_top": 0,
+            "margin_bottom": 0
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {
+            "enable_quantity_discounts": true,
+            "headline": "",
+            "preselected": "option_1",
+            "display_badge": "none",
+            "badge_text": "",
+            "enable_variant_selectors": false,
+            "color_scheme": "accent-1",
+            "option_1_quantity": 1,
+            "option_1_label": "Buy 1",
+            "option_1_benefit": "",
+            "option_1_caption": "",
+            "option_1_percentage_off_text": "",
+            "option_1_fixed_amount_off": "0",
+            "option_1_compare_price": "compare_price",
+            "option_2_quantity": 2,
+            "option_2_label": "Buy 2",
+            "option_2_benefit": "",
+            "option_2_caption": "",
+            "option_2_percentage_off_text": "",
+            "option_2_fixed_amount_off": "",
+            "option_2_compare_price": "compare_price",
+            "option_3_quantity": 3,
+            "option_3_label": "Buy 3",
+            "option_3_benefit": "",
+            "option_3_caption": "",
+            "option_3_percentage_off_text": "",
+            "option_3_fixed_amount_off": "",
+            "option_3_compare_price": "compare_price",
+            "option_4_quantity": 0,
+            "option_4_label": "",
+            "option_4_benefit": "",
+            "option_4_caption": "You save [amount_saved]",
+            "option_4_percentage_off_text": "",
+            "option_4_fixed_amount_off": "",
+            "option_4_compare_price": "compare_price",
+            "margin_top": 15,
+            "margin_bottom": 15
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "skip_cart": false,
+            "uppercase_text": true,
+            "enable_custom_color": false,
+            "custom_color": "#6d388b",
+            "margin_top": 0,
+            "margin_bottom": 0,
+            "alignment": "center"
+          }
+        },
+        "sticky_atc_xbBkLM": {
+          "type": "sticky_atc",
+          "disabled": true,
+          "settings": {
+            "function": "add_to_cart",
+            "display_when": "after_scroll",
+            "color_scheme": "background-1",
+            "button_label": "Add to cart",
+            "enable_custom_btn_color": true,
+            "custom_btn_color": "#243d00",
+            "show_price_badge": true,
+            "show_variant_picker": true,
+            "desktop_show_title": true,
+            "desktop_show_price": true,
+            "mobile_show_title": false,
+            "mobile_show_price": false
+          }
+        },
+        "payment_badges_NNJJTd": {
+          "type": "payment_badges",
+          "settings": {
+            "enabled_payment_types": "visa, master, american_express, paypal, apple_pay",
+            "margin_top": 6,
+            "margin_bottom": 6
+          }
+        },
+        "estimated_shipping_jccxdG": {
+          "type": "estimated_shipping",
+          "settings": {
+            "display_icon": true,
+            "icon_size": "small",
+            "icon_alignment": "middle",
+            "message": "<p>Get it between <strong>[start_date]</strong> and <strong>[end_date]</strong>.</p>",
+            "min_shipping_days": 6,
+            "max_shipping_days": 8,
+            "date_format": "day_mm_dd",
+            "days_labels": "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday",
+            "months_labels": "January, February, March, April, May, June, July, August, September, October, November, December",
+            "margin_top": 15,
+            "margin_bottom": 15
+          }
+        },
+        "reviews_wbqVgr": {
+          "type": "reviews",
+          "settings": {
+            "display_stars": true,
+            "star_color": "#ffcc00",
+            "avatar_alignment": "top",
+            "author_1": "",
+            "text_1": "",
+            "author_2": "",
+            "text_2": "",
+            "author_3": "",
+            "text_3": "",
+            "margin_top": 18,
+            "margin_bottom": 18
+          },
+          "disabled": true
+        },
+        "cc_intro": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500&display=swap\" rel=\"stylesheet\">\n<style>\n/* Calm Crown page only: this block renders only on templates/product.calm-crown.json */\nbody:has(.cc-pdp) .product__info-wrapper{font-family:'DM Sans',sans-serif;letter-spacing:.3px}\nbody:has(.cc-pdp) .product__title h1,body:has(.cc-pdp) .product__title h2{font-family:'Playfair Display',Georgia,serif!important;font-weight:500!important;color:#1f2433!important;letter-spacing:-.4px;line-height:1.15}\nbody:has(.cc-pdp) .product__media,body:has(.cc-pdp) .product__media img,body:has(.cc-pdp) .product__media-item{border-radius:16px!important;overflow:hidden}\nbody:has(.cc-pdp) .thumbnail{border-radius:10px!important;overflow:hidden}\nbody:has(.cc-pdp) .thumbnail[aria-current]{box-shadow:0 0 0 2px #6c7ba2!important}\nbody:has(.cc-pdp) .price__badge-sale{background:#6c7ba2!important;color:#fff!important;border:0!important;border-radius:4px!important;font-weight:700;letter-spacing:.5px;text-transform:uppercase}\nbody:has(.cc-pdp) .price .price-item--sale,body:has(.cc-pdp) .price .price-item--regular{color:#1f2433!important}\nbody:has(.cc-pdp) .quantity-breaks__title{display:none}\nbody:has(.cc-pdp) .quantity-break{border:1px solid #e4e6ef!important;border-radius:12px!important;background:#fff!important}\nbody:has(.cc-pdp) .quantity-breaks-container input:checked + .quantity-break{border:2px solid #6c7ba2!important;background:#eef0f7!important}\nbody:has(.cc-pdp) .quantity-breaks-container input:checked + .quantity-break::before{border-color:#6c7ba2!important;background:#6c7ba2!important}\nbody:has(.cc-pdp) .quantity-break__price{color:#1f2433!important;font-weight:700}\nbody:has(.cc-pdp) .product-form__submit{background:#6c7ba2!important;border:1px solid #6c7ba2!important;color:#fff!important;border-radius:999px!important;min-height:52px;text-transform:uppercase;letter-spacing:1.5px;font-family:'DM Sans',sans-serif;font-weight:500;box-shadow:none!important}\nbody:has(.cc-pdp) .product-form__submit:after,body:has(.cc-pdp) .product-form__submit:before{border-radius:999px!important;box-shadow:none!important}\nbody:has(.cc-pdp) .product-form__submit:hover{background:#59678c!important;border-color:#59678c!important}\n.cc-pdp{margin:2px 0 14px;font-family:'DM Sans',sans-serif}\n.cc-pdp-sub{font-size:15px;color:#6b6b6b;margin:0 0 10px}\n.cc-pdp-list{list-style:none;margin:0;padding:0}\n.cc-pdp-list li{display:flex;align-items:center;gap:8px;font-size:16px;color:#222;margin:0 0 6px;line-height:1.35}\n.cc-pdp-list svg{flex:0 0 18px;width:18px;height:18px}\nbody:has(.cc-pdp) .product__title h1,body:has(.cc-pdp) .product__title h2{font-size:30px!important}@media(min-width:750px){body:has(.cc-pdp) .product__title h1,body:has(.cc-pdp) .product__title h2{font-size:40px!important}}.cc-pdp-sub,.cc-pdp-list li{font-weight:400}</style>\n<div class=\"cc-pdp\">\n  <p class=\"cc-pdp-sub\">Cordless red-light head massager</p>\n  <ul class=\"cc-pdp-list\">\n    <li><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"9\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.6\"/><path d=\"M6 10.3l2.6 2.5L14 7.6\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Side-to-side vibration, up to 2,400 RPM</li>\n    <li><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"9\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.6\"/><path d=\"M6 10.3l2.6 2.5L14 7.6\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>660 nm red-light feature</li>\n    <li><svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"9\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.6\"/><path d=\"M6 10.3l2.6 2.5L14 7.6\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>9 adjustable speeds</li>\n  </ul>\n</div>\n"
+          }
+        },
+        "cc_trust": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "<style>\n.cc-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:10px 0 14px;font-family:'DM Sans',sans-serif;font-size:13px;color:#333}\n.cc-trust span{display:inline-flex;align-items:center;gap:6px}\n.cc-trust svg{width:15px;height:15px;flex:0 0 15px}\n</style>\n<div class=\"cc-trust\">\n  <span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 7h11v9H3zM14 10h4l3 3v3h-7z\"/><circle cx=\"7\" cy=\"17.5\" r=\"1.6\"/><circle cx=\"17\" cy=\"17.5\" r=\"1.6\"/></svg>Free shipping</span>\n  <span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4\"/></svg>30-day returns</span>\n  <span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2\"/></svg>Storage bag included</span>\n</div>\n"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "cc_intro",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "cc_trust",
+        "payment_badges_NNJJTd",
+        "estimated_shipping_jccxdG",
+        "sticky_atc_xbBkLM",
+        "reviews_wbqVgr"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "display_variant_image_first": false,
+        "disable_prepend": false,
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "cover",
+        "gallery_layout": "thumbnail_slider",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "desktop_thumbnails_count": 4,
+        "video_player": "play_btn",
+        "enable_video_looping": false,
+        "autoplay_videos_pause_btn": true,
+        "play_btn_color_scheme": "background-1",
+        "mobile_thumbnails": "columns",
+        "mobile_media_corner_radius": 0,
+        "mobile_spacing": true,
+        "mobile_preview_media": false,
+        "mobile_thumbnails_count": 5,
+        "mobile_pagination": "dots_under",
+        "hide_arrows": true,
+        "dots_color_scheme": "inverse",
+        "trust_badge_position": "top-right",
+        "trust_badge_size": "small",
+        "mobile_padding_top": 32,
+        "mobile_padding_bottom": 100,
+        "desktop_padding_top": 32,
+        "desktop_padding_bottom": 32
+      }
+    },
+    "177583040295b5a0f2": {
+      "type": "apps",
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "cc_landing": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "{%- assign cc_m1 = product.media[0].preview_image -%}\n{%- assign cc_m2 = product.media[1].preview_image -%}\n<style>\n.cc-wrap{font-family:'DM Sans',sans-serif;color:#3a3a3a;letter-spacing:.3px;background:#fafbfd}\n.cc-sec{max-width:1100px;margin:0 auto;padding:56px 20px}\n.cc-sec--narrow{max-width:760px}\n.cc-h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:#1f2433;font-size:40px;line-height:1.12;letter-spacing:-.4px;margin:0 0 18px}\n.cc-p{font-size:16px;line-height:1.65;margin:0 0 14px}\n.cc-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}\n.cc-img{width:100%;height:auto;display:block;border-radius:16px}\n.cc-btn{display:inline-block;background:#6c7ba2;color:#fff!important;text-decoration:none;border:0;border-radius:999px;padding:15px 34px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;margin-top:10px}\n.cc-btn:hover{background:#59678c}\n.cc-steps{list-style:none;margin:0 0 10px;padding:0}\n.cc-steps li{display:grid;grid-template-columns:36px 1fr;gap:4px 10px;margin:0 0 20px}\n.cc-steps .n{font-family:'DM Sans',sans-serif;font-size:24px;color:#6c7ba2;line-height:1.2}\n.cc-steps h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:22px;color:#1f2433;margin:0 0 4px}\n.cc-steps p{grid-column:2;margin:0;font-size:16px;line-height:1.6}\n.cc-panel{background:#eef0f7;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px}\n.cc-pill{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:16px 18px;font-weight:500;color:#1f2433}\n.cc-pill b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#6c7ba2;color:#fff;font-size:13px;flex:0 0 26px}\n.cc-feat{list-style:none;margin:0 0 8px;padding:0}\n.cc-feat li{display:grid;grid-template-columns:28px 1fr;gap:2px 10px;margin:0 0 16px}\n.cc-feat svg{width:22px;height:22px;margin-top:1px}\n.cc-feat strong{display:block;color:#1f2433;font-size:16px}\n.cc-feat span{grid-column:2;font-size:14px;line-height:1.5;color:#555}\n.cc-ul{position:relative;display:inline-block}\n.cc-ul:after{content:\"\";position:absolute;left:-2%;right:-2%;bottom:-6px;height:8px;border-bottom:2px solid #6c7ba2;border-radius:0 0 60% 40%}\n.cc-table{border:1px solid #6c7ba2;border-radius:10px;overflow:hidden;background:#eef0f7}\n.cc-row{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border-top:1px solid #d6dbea;font-size:15px}\n.cc-row:first-child{border-top:0}\n.cc-row span:first-child{display:flex;align-items:center;gap:8px;color:#1f2433}\n.cc-row span:last-child{color:#555;text-align:right}\n.cc-row svg{width:16px;height:16px;flex:0 0 16px}\n.cc-note{display:flex;gap:16px;align-items:flex-start;background:#eef0f7;border:1px solid #d6dbea;border-radius:12px;padding:20px 22px}\n.cc-note svg{flex:0 0 34px;width:34px;height:34px}\n.cc-note h3{margin:0 0 4px;color:#6c7ba2;font-size:18px;font-weight:700}\n.cc-note p{margin:0;font-size:14px;line-height:1.55}\n.cc-faq details{border-top:1px solid #e3e5ec}\n.cc-faq details:last-child{border-bottom:1px solid #e3e5ec}\n.cc-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 2px;font-size:16px;color:#1f2433}\n.cc-faq summary::-webkit-details-marker{display:none}\n.cc-faq summary:after{content:\"+\";color:#6c7ba2;font-size:20px;line-height:1}\n.cc-faq details[open] summary:after{content:\"\\2013\"}\n.cc-faq details p{margin:0 0 16px;font-size:15px;line-height:1.6;color:#555}\n.cc-cta{background:#eef0f7;text-align:center}\n.cc-cta .cc-p{color:#555}\n.cc-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;padding:22px 20px;background:#eef0f7;border-top:1px solid #dfe3ef;font-size:14px;color:#1f2433}\n.cc-strip span{display:inline-flex;align-items:center;gap:8px}\n.cc-strip svg{width:20px;height:20px}\n@media(max-width:749px){\n.cc-sec{padding:40px 18px}\n.cc-h2{font-size:32px}\n.cc-grid{grid-template-columns:1fr;gap:28px}\n.cc-grid--rev > :first-child{order:2}\n.cc-center-m{text-align:center}\n.cc-strip{gap:12px 22px;justify-content:flex-start}\n.cc-strip span{width:calc(50% - 12px)}\n}\n.cc-wrap p,.cc-wrap li,.cc-wrap span,.cc-wrap summary{font-weight:400}.cc-wrap strong,.cc-wrap b,.cc-feat strong{font-weight:700}.cc-note h3{font-weight:700}</style>\n<div class=\"cc-wrap\">\n\n  <section class=\"cc-sec\">\n    <div class=\"cc-grid\">\n      <div>\n        <h2 class=\"cc-h2\">Three steps, start to finish.</h2>\n        <ol class=\"cc-steps\">\n          <li><span class=\"n\">1</span><h3>Pick your speed.</h3><p>Choose from 9 adjustable vibration speeds. Start on a low one and work up.</p></li>\n          <li><span class=\"n\">2</span><h3>Glide across your scalp.</h3><p>The brush-style head with finger-shaped nodes moves side to side, up to <strong>2,400 RPM</strong>.</p></li>\n          <li><span class=\"n\">3</span><h3>Add the red light.</h3><p>Use the <strong>660 nm red-light</strong> feature while you massage.</p></li>\n        </ol>\n        <div class=\"cc-center-m\"><a href=\"#\" class=\"cc-btn cc-top\">Start my routine</a></div>\n      </div>\n      <div class=\"cc-panel\">\n        <div class=\"cc-pill\"><b>1</b>Choose 1 of 9 speeds</div>\n        <div class=\"cc-pill\"><b>2</b>Side-to-side, up to 2,400 RPM</div>\n        <div class=\"cc-pill\"><b>3</b>660 nm red light</div>\n      </div>\n    </div>\n  </section>\n\n  <section class=\"cc-sec\">\n    <div class=\"cc-grid\">\n      <div>{%- if cc_m2 -%}<img class=\"cc-img\" src=\"{{ cc_m2 | image_url: width: 1100 }}\" alt=\"{{ cc_m2.alt | escape }}\" width=\"1024\" height=\"1024\" loading=\"lazy\">{%- endif -%}</div>\n      <div>\n        <h2 class=\"cc-h2\">A massager that glides, not spins</h2>\n        <p class=\"cc-p\">The Calm Crown is a <strong>cordless, handheld</strong> head massager. Its brush-style head has finger-shaped nodes that vibrate <strong>side to side</strong> instead of rotating.</p>\n        <p class=\"cc-p\">Pick from <strong>9 adjustable speeds</strong>, up to 2,400 RPM, and switch on the 660 nm red-light feature as you go.</p>\n        <p class=\"cc-p\">When you're done, the head is <strong>washable</strong>, and the included storage bag keeps it together between uses.</p>\n      </div>\n    </div>\n  </section>\n\n  <section class=\"cc-sec\">\n    <div class=\"cc-grid cc-grid--rev\">\n      <div>\n        <h2 class=\"cc-h2\">Everything in <span class=\"cc-ul\">one handheld</span></h2>\n        <ul class=\"cc-feat\">\n          <li><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h16M7 8l-3 4 3 4M17 8l3 4-3 4\"/></svg><strong>Side-to-side vibration, up to 2,400 RPM</strong><span>Horizontal movement from a brush-style head with finger-shaped nodes.</span></li>\n          <li><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1\"/></svg><strong>660 nm red-light feature</strong><span>Built into the massager head.</span></li>\n          <li><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20V14M9 20V10M14 20V6M19 20V3\"/></svg><strong>9 adjustable speeds</strong><span>Choose the vibration speed that suits you.</span></li>\n          <li><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z\"/></svg><strong>Washable head</strong><span>Rinse the head clean after use.</span></li>\n          <li><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2\"/></svg><strong>Cordless, with storage bag</strong><span>A handheld design and a bag to keep it in.</span></li>\n        </ul>\n        <div class=\"cc-center-m\"><a href=\"#\" class=\"cc-btn cc-top\">Get the Calm Crown</a></div>\n      </div>\n      <div>{%- if cc_m1 -%}<img class=\"cc-img\" src=\"{{ cc_m1 | image_url: width: 1100 }}\" alt=\"{{ cc_m1.alt | escape }}\" width=\"1100\" height=\"1100\" loading=\"lazy\">{%- endif -%}</div>\n    </div>\n  </section>\n\n  <section class=\"cc-sec cc-sec--narrow\">\n    <h2 class=\"cc-h2\">The Calm Crown <span class=\"cc-ul\">at a glance</span></h2>\n    <div class=\"cc-table\">\n      {%- assign cc_check = '<svg viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"8.5\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.5\"/><path d=\"M6.3 10.2l2.4 2.3 5-5\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>' -%}\n      <div class=\"cc-row\"><span>{{ cc_check }}Movement</span><span>Side to side (horizontal)</span></div>\n      <div class=\"cc-row\"><span>{{ cc_check }}Top speed</span><span>Up to 2,400 RPM</span></div>\n      <div class=\"cc-row\"><span>{{ cc_check }}Speed settings</span><span>9 adjustable</span></div>\n      <div class=\"cc-row\"><span>{{ cc_check }}Red light</span><span>660 nm</span></div>\n      <div class=\"cc-row\"><span>{{ cc_check }}Head</span><span>Brush-style, finger-shaped nodes, washable</span></div>\n      <div class=\"cc-row\"><span>{{ cc_check }}Power</span><span>Cordless</span></div>\n      <div class=\"cc-row\"><span>{{ cc_check }}Included</span><span>Storage bag</span></div>\n    </div>\n  </section>\n\n  <section class=\"cc-sec cc-sec--narrow\">\n    <div class=\"cc-note\">\n      <svg viewBox=\"0 0 34 34\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17 2l3.6 2.6 4.4-.3 1.4 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.4 4.2-4.4-.3L17 32l-3.6-2.6-4.4.3-1.4-4.2-3.6-2.6 1.4-4.2-1.4-4.2 3.6-2.6 1.4-4.2 4.4.3z\"/><path d=\"M12 17.2l3.4 3.2 6.6-6.8\"/></svg>\n      <div><h3>30-day returns</h3><p>Free shipping on your order. Eligible items can be returned within 30 days for store credit equal to the amount you paid.</p></div>\n    </div>\n  </section>\n\n  <section class=\"cc-sec cc-sec--narrow cc-faq\">\n    <h2 class=\"cc-h2\">Questions</h2>\n    <details><summary>Is it cordless?</summary><p>Yes. The Calm Crown is a cordless, handheld head massager.</p></details>\n    <details><summary>How fast does it go?</summary><p>It has 9 adjustable vibration speeds, up to 2,400 RPM.</p></details>\n    <details><summary>Does the head spin?</summary><p>No. The head vibrates side to side (horizontally) instead of rotating.</p></details>\n    <details><summary>What does the head look like?</summary><p>It's brush-style, with finger-shaped nodes.</p></details>\n    <details><summary>What is the red-light feature?</summary><p>The massager has a 660 nm red-light feature.</p></details>\n    <details><summary>Can I clean the head?</summary><p>Yes, the head is washable.</p></details>\n    <details><summary>What comes with it?</summary><p>The Calm Crown massager and a storage bag.</p></details>\n    <details><summary>How long does shipping take?</summary><p>Estimated delivery is 6 to 8 days.</p></details>\n    <details><summary>What if it's not for me?</summary><p>Eligible items can be returned within 30 days for store credit equal to the amount you paid.</p></details>\n  </section>\n\n  <section class=\"cc-sec cc-cta\" style=\"max-width:none\">\n    <h2 class=\"cc-h2\">Meet the Calm Crown.</h2>\n    <p class=\"cc-p\">Cordless. 9 speeds. 660 nm red light.</p>\n    <a href=\"#\" class=\"cc-btn cc-top\">Get Calm Crown for {{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }}</a>\n  </section>\n  <div class=\"cc-strip\">\n    <span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7h11v9H3zM14 10h4l3 3v3h-7z\"/><circle cx=\"7\" cy=\"17.5\" r=\"1.6\"/><circle cx=\"17\" cy=\"17.5\" r=\"1.6\"/></svg>Free shipping</span>\n    <span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg>Delivery in 6–8 days</span>\n    <span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4\"/></svg>30-day returns</span>\n    <span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6c7ba2\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg>Secure checkout</span>\n  </div>\n</div>\n<script>\n(function(){\n  document.querySelectorAll('.cc-top').forEach(function(a){\n    if(a.__cc)return;a.__cc=1;\n    a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector('.product__info-wrapper')||document.body;t.scrollIntoView({behavior:'smooth',block:'start'})});\n  });\n})();\n</script>\n",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "related-products",
+    "main",
+    "cc_landing",
+    "177583040295b5a0f2"
+  ]
+}
