@@ -1,0 +1,22 @@
+{%- comment -%}
+  Small Christmas note under the Checkout button.
+  The "arrives before Christmas" pill hides itself after the last order date that still arrives
+  in time (estimated delivery is 6-8 days). The sale line hides itself when the sale ends.
+{%- endcomment -%}
+{%- assign cc_xmas_cutoff = '2026-12-16T23:59:00-06:00' -%}
+{%- assign cc_sale_end = '2026-12-25T23:59:00-06:00' -%}
+<style>
+.cc-xnote{display:flex;flex-direction:column;align-items:center;gap:6px;margin:12px 0 6px;font-family:'DM Sans',sans-serif;text-align:center}
+.cc-xnote-pill{display:inline-flex;align-items:center;gap:6px;background:#eef0f7;border:1px solid #cdd3e6;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;color:#4b5778;line-height:1.3}
+.cc-xnote-line{font-size:12.5px;color:#1f2433;margin:0}
+</style>
+<div class="cc-xnote">
+  <span class="cc-xnote-pill" data-until="{{ cc_xmas_cutoff }}"><span aria-hidden="true">🎄</span>Order today, arrives before Christmas</span>
+  <p class="cc-xnote-line" data-until="{{ cc_sale_end }}">Christmas Sale pricing: 50% off</p>
+</div>
+<script>
+(function(){
+  function run(){document.querySelectorAll('.cc-xnote [data-until]').forEach(function(el){if(Date.now()>new Date(el.getAttribute('data-until')).getTime())el.style.display='none'})}
+  run();
+})();
+</script>
