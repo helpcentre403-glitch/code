@@ -9,11 +9,12 @@
     Gifts already in the cart are not added twice.
   - Tells the free-gifts banner which option is selected (event "cc:qty"), so it can lock/unlock gifts.
 
-  Prices come from Shopify: the massager's price and compare-at price. The 2-pack price takes off
-  the "Buy 2 Calm Crown, $30 off" automatic discount (cc_two_off below, in cents).
-  If that discount changes, change cc_two_off to match.
+  Prices come from Shopify: the massager's price and compare-at price. The 2-pack is 2 x the price.
+  cc_two_off (in cents) is for a future 2-pack discount; keep it 0 unless an active automatic
+  discount really takes that amount off 2 massagers at checkout. With it at 0 the pill reads
+  "3 free gifts" instead of "Save N%".
 {%- endcomment -%}
-{%- assign cc_two_off = 3000 -%}
+{%- assign cc_two_off = 0 -%}
 {%- assign cc_v = product.selected_or_first_available_variant -%}
 {%- assign cc_p1 = cc_v.price -%}
 {%- assign cc_c1 = cc_v.compare_at_price | default: cc_v.price -%}
@@ -84,7 +85,7 @@
       <span class="cc-qs-dot" aria-hidden="true"></span>
       <div class="cc-qs-main">
         <div class="cc-qs-title">2 Crown Massagers</div>
-        <div class="cc-qs-sub">One for you + one to gift{%- if cc_save2 > 0 -%}<span class="cc-qs-save">Save {{ cc_save2 }}%</span>{%- endif -%}</div>
+        <div class="cc-qs-sub">One for you + one to gift{%- if cc_save2 > 0 -%}<span class="cc-qs-save">Save {{ cc_save2 }}%</span>{%- else -%}<span class="cc-qs-save">3 free gifts</span>{%- endif -%}</div>
       </div>
       <div class="cc-qs-price"><b>{{ cc_p2 | money }}</b>{%- if cc_c2 > cc_p2 -%}<s><span class="visually-hidden">Regular price </span>{{ cc_c2 | money }}</s>{%- endif -%}</div>
     </div>
