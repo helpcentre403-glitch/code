@@ -24,8 +24,8 @@
 </style>
 <div class="cc-xbar" data-end="{{ cc_sale_end }}" role="timer" aria-live="off">
   <div class="cc-xbar-in">
-    <div class="cc-xbar-txt"><span class="cc-xbar-t">Christmas Sale</span><span class="cc-xbar-s">50% off + free shipping</span></div>
-    <div class="cc-xbar-clock" aria-label="Time left in the Christmas sale">
+    <div class="cc-xbar-txt"><span class="cc-xbar-t">Christmas Sale</span><span class="cc-xbar-s"><span class="cc-xbar-days">Ends in -- days</span> &middot; 50% off + free shipping</span></div>
+    <div class="cc-xbar-clock" aria-label="Hours, minutes and seconds left after the days shown">
       <div class="cc-xbar-u"><b data-u="h">00</b><small>Hrs</small></div><span class="cc-xbar-sep">:</span>
       <div class="cc-xbar-u"><b data-u="m">00</b><small>Min</small></div><span class="cc-xbar-sep">:</span>
       <div class="cc-xbar-u"><b data-u="s">00</b><small>Sec</small></div>
@@ -41,8 +41,8 @@
     for(var i=0;i<els.length;i++){
       var el=els[i],left=new Date(el.getAttribute('data-end')).getTime()-Date.now();
       if(!(left>0)){el.style.display='none';continue}
-      var s=Math.floor(left/1000),v={h:Math.floor(s/3600),m:Math.floor(s%3600/60),s:s%60};
-      for(var k in v){var b=el.querySelector('[data-u="'+k+'"]');if(b)b.textContent=pad(v[k])}
+      var s=Math.floor(left/1000),d=Math.floor(s/86400),v={h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+      for(var k in v){var b=el.querySelector('[data-u="'+k+'"]');if(b)b.textContent=pad(v[k])}var dl=el.querySelector('.cc-xbar-days');if(dl)dl.textContent=d>1?'Ends in '+d+' days':(d===1?'Ends in 1 day':'Ends today')
     }
   }
   tick();setInterval(tick,1000);
