@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Scalp Care Ritual · Noyré</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+@page{size:Letter;margin:0}
+:root{--accent:#6c7ba2;--accent-d:#4b5778;--tint:#eef0f7;--tint2:#f7f8fc;--ink:#1f2433;--body:#3f4352;--muted:#7a7f90;--line:#d9ddea}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:var(--body);font-family:'DM Sans',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:8.5in;height:11in;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:#fff}
+.page:last-child{page-break-after:auto;break-after:auto}
+.pad{padding:0.85in 0.85in 0.8in}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:var(--ink);margin:0}
+h2{font-size:34px;line-height:1.12;letter-spacing:-.3px;margin-bottom:14px}
+h3{font-size:19px;margin-bottom:4px}
+p{font-size:12.5px;line-height:1.7;margin:0 0 10px}
+.eyebrow{font-size:10px;letter-spacing:2.6px;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+.foot{position:absolute;left:0.85in;right:0.85in;bottom:0.45in;display:flex;justify-content:space-between;font-size:9px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+.rule{width:48px;height:2px;background:var(--accent);margin:4px 0 18px}
+
+/* cover */
+.cover{background:var(--tint)}
+.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover-card{position:absolute;left:0.7in;right:0.7in;top:0.75in;padding:0.45in 0.5in;background:rgba(255,255,255,.86);border-radius:18px;text-align:center}
+.brand{font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);letter-spacing:.5px;margin-bottom:22px}
+.cover h1{font-size:54px;line-height:1.02;letter-spacing:-.6px}
+.cover h1 em{color:var(--accent);font-style:italic}
+.cover .sub{font-size:13px;letter-spacing:2.2px;text-transform:uppercase;color:var(--body);margin-top:18px}
+.cover-band{position:absolute;left:0;right:0;bottom:0;background:var(--accent);color:#fff;text-align:center;padding:16px;font-size:10px;letter-spacing:2.6px;text-transform:uppercase}
+
+/* welcome */
+.toc{margin-top:26px;border-top:1px solid var(--line)}
+.toc div{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink)}
+.toc span:last-child{font-family:'Playfair Display',serif;color:var(--accent);font-size:16px}
+.quote{margin-top:30px;background:var(--tint);border-radius:14px;padding:22px 26px;font-family:'Playfair Display',serif;font-style:italic;font-size:19px;line-height:1.45;color:var(--ink)}
+
+/* two-col */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.img-card{width:100%;border-radius:16px;display:block;object-fit:cover}
+.spec{margin-top:8px;border:1px solid var(--accent);border-radius:12px;overflow:hidden;background:var(--tint)}
+.spec div{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid var(--line);font-size:12px}
+.spec div:first-child{border-top:0}
+.spec b{color:var(--ink);font-weight:500}
+.spec span{color:var(--body);text-align:right}
+
+/* steps */
+.steps{margin-top:8px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.num{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.note{margin-top:18px;background:var(--tint2);border-left:3px solid var(--accent);border-radius:8px;padding:14px 18px;font-size:11.5px;line-height:1.6}
+
+/* weekly */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:18px}
+.day{border:1px solid var(--line);border-radius:12px;padding:12px 8px 14px;text-align:center;min-height:150px;background:#fff}
+.day.on{background:var(--tint);border-color:var(--accent)}
+.day h4{margin:0 0 8px;font-family:'Playfair Display',serif;font-weight:500;font-size:15px;color:var(--ink)}
+.day p{font-size:10.5px;line-height:1.45;margin:0 0 6px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-bottom:6px}
+.legend{display:flex;gap:18px;margin-top:14px;font-size:11px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--tint);border:1px solid var(--accent);margin-right:6px;vertical-align:-1px}
+
+/* habits */
+.habits{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.habit{background:var(--tint2);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.habit h3{font-size:16px;margin-bottom:6px}
+.habit p{font-size:11.5px;margin:0}
+.ico{width:26px;height:26px;margin-bottom:8px}
+
+/* tracker */
+.track{width:100%;border-collapse:separate;border-spacing:0;margin-top:16px;font-size:11.5px}
+.track th{font-weight:500;color:var(--muted);font-size:10px;letter-spacing:1.4px;text-transform:uppercase;padding:8px 4px;text-align:center}
+.track th:first-child{text-align:left}
+.track td{border-top:1px solid var(--line);padding:11px 4px;text-align:center}
+.track td:first-child{text-align:left;color:var(--ink);font-family:'Playfair Display',serif;font-size:14px}
+.box{display:inline-block;width:16px;height:16px;border:1.5px solid var(--accent);border-radius:4px}
+.lines div{border-bottom:1px solid var(--line);height:30px}
+
+/* back */
+.back{background:var(--tint)}
+.back .card{background:#fff;border-radius:16px;padding:26px 30px;margin-top:20px}
+.closing{position:absolute;left:0;right:0;bottom:0.95in;text-align:center}
+.closing .brand{font-size:30px;margin:0}
+.closing p{color:var(--muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:6px}
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page cover">
+  <img class="cover-img" src="img/cover.jpg" alt="">
+  <div class="cover-card">
+    <div class="brand">Noyré</div>
+    <div class="eyebrow">Your routine guide</div>
+    <h1>The Scalp Care <em>Ritual</em></h1>
+    <div class="sub">A calm, simple routine for your Calm Crown</div>
+  </div>
+  <div class="cover-band">Gentle habits · Easy steps · Made for every day</div>
+</section>
+
+<!-- 2 WELCOME -->
+<section class="page"><div class="pad">
+  <div class="eyebrow">Welcome</div>
+  <h2>A few quiet minutes,<br>just for you.</h2>
+  <div class="rule"></div>
+  <p>This guide is here to help you build an easy scalp care routine around your Calm Crown. Inside you'll find how to use your massager, a simple weekly rhythm you can adapt, a handful of gentle hair habits, and a tracker to keep your routine going.</p>
+  <p>There's no perfect way to do it. Use what feels good, skip what doesn't, and make it yours.</p>
+  <div class="toc">
+    <div><span>Meet your Calm Crown</span><span>03</span></div>
+    <div><span>How to use it, step by step</span><span>04</span></div>
+    <div><span>Your weekly rhythm</span><span>05</span></div>
+    <div><span>Gentle hair habits</span><span>06</span></div>
+    <div><span>Caring for your Calm Crown</span><span>07</span></div>
+    <div><span>Your 4-week routine tracker</span><span>08</span></div>
+  </div>
+  <div class="quote">"Treat your scalp routine like the rest of your skincare: a small, steady ritual you look forward to."</div>
+  <div class="foot"><span>Noyré · The Scalp Care Ritual</span><span>02</span></div>
+</div></section>
+
+<!-- 3 MEET -->
+<section class="page"><div class="pad">
+  <div class="eyebrow">Meet your Calm Crown</div>
+  <h2>Everything in one handheld</h2>
+  <div class="rule"></div>
+  <div class="split">
+    <img class="img-card" src="img/product.jpg" alt="Noyré Calm Crown head massager" style="aspect-ratio:1/1">
+    <div>
+      <p>The Calm Crown is a cordless, handheld head massager. Its brush-style head has finger-shaped nodes that move side to side instead of spinning, with a built-in red-light feature.</p>
+      <div class="spec">
+        <div><b>Movement</b><span>Side to side (horizontal)</span></div>
+        <div><b>Top speed</b><span>Up to 2,400 RPM</span></div>
+        <div><b>Speed settings</b><span>9 adjustable</span></div>
+        <div><b>Red light</b><span>660 nm</span></div>
+        <div><b>Head</b><span>Brush-style, finger-shaped nodes, washable</span></div>
+        <div><b>Power</b><span>Cordless</span></div>
+        <div><b>Included</b><span>Storage bag</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">Always read and follow the instruction leaflet that came in the box, including how to charge your device and any safety warnings.</div>
+  <div class="foot"><span>Noyré · The Scalp Care Ritual</span><span>03</span></div>
+</div></section>
+
+<!-- 4 HOW TO -->
+<section class="page"><div class="pad">
+  <div class="eyebrow">Step by step</div>
+  <h2>How to use your Calm Crown</h2>
+  <div class="rule"></div>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><div><h3>Settle in</h3><p>Find a comfortable seat and brush or finger-comb any tangles out first, so the head can glide freely.</p></div></div>
+    <div class="step"><div class="num">2</div><div><h3>Start on a low speed</h3><p>Switch on and begin with one of the lower of the 9 speeds. You can always step up once you know what feels comfortable.</p></div></div>
+    <div class="step"><div class="num">3</div><div><h3>Glide in sections</h3><p>Rest the nodes lightly on your scalp and move slowly from your hairline back toward the crown, then the sides and the nape. Let the side-to-side movement do the work; there's no need to press hard.</p></div></div>
+    <div class="step"><div class="num">4</div><div><h3>Add the red light</h3><p>Turn on the 660 nm red-light feature as you go, if you like it as part of your routine.</p></div></div>
+    <div class="step"><div class="num">5</div><div><h3>Finish and tidy up</h3><p>Switch off, wash the head if needed, let it dry fully, and pop your Calm Crown back in its storage bag.</p></div></div>
+  </div>
+  <div class="note">Keep every session comfortable. Stop if anything feels sore or irritated, and avoid broken, sunburnt or irritated skin.</div>
+  <div class="foot"><span>Noyré · The Scalp Care Ritual</span><span>04</span></div>
+</div></section>
+
+<!-- 5 WEEK -->
+<section class="page"><div class="pad">
+  <div class="eyebrow">Your weekly rhythm</div>
+  <h2>A simple week to start from</h2>
+  <div class="rule"></div>
+  <p>Here's an example week. Treat it as a starting point and move the days around to fit your life and your hair.</p>
+  <div class="week">
+    <div class="day on"><h4>Mon</h4><span class="dot"></span><p>Calm Crown session</p><p>Gentle detangle</p></div>
+    <div class="day"><h4>Tue</h4><p>Rest day</p><p>Loose hairstyle</p></div>
+    <div class="day on"><h4>Wed</h4><span class="dot"></span><p>Calm Crown session</p><p>Wash day, if it suits you</p></div>
+    <div class="day"><h4>Thu</h4><p>Rest day</p><p>Low-heat styling</p></div>
+    <div class="day on"><h4>Fri</h4><span class="dot"></span><p>Calm Crown session</p><p>Gentle detangle</p></div>
+    <div class="day"><h4>Sat</h4><p>Rest day</p><p>Hat in strong sun</p></div>
+    <div class="day on"><h4>Sun</h4><span class="dot"></span><p>Calm Crown session</p><p>Reset &amp; clean the head</p></div>
+  </div>
+  <div class="legend"><span><i></i>Calm Crown day</span><span>Everything else is optional</span></div>
+  <img class="img-card" src="img/lifestyle.jpg" alt="" style="margin-top:24px;height:3.05in">
+  <div class="foot"><span>Noyré · The Scalp Care Ritual</span><span>05</span></div>
+</div></section>
+
+<!-- 6 HABITS -->
+<section class="page"><div class="pad">
+  <div class="eyebrow">Gentle hair habits</div>
+  <h2>Small things, done kindly</h2>
+  <div class="rule"></div>
+  <p>A few easy habits that go hand in hand with your routine. Pick the ones that fit you.</p>
+  <div class="habits">
+    <div class="habit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.6" stroke-linecap="round"><path d="M5 4v16M9 4v9M13 4v9M17 4v9M5 13h14"/></svg><h3>Detangle from the ends</h3><p>Use a wide-tooth comb and work from the ends up toward the roots, holding the hair above as you go.</p></div>
+    <div class="habit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.6" stroke-linecap="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg><h3>Rinse with lukewarm water</h3><p>Comfortably warm water is easier on your scalp than very hot showers.</p></div>
+    <div class="habit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16v10H4zM4 11h16"/></svg><h3>Pat, don't rub</h3><p>Squeeze and pat your hair with a soft towel instead of rubbing it dry.</p></div>
+    <div class="habit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M9 12h6"/></svg><h3>Keep styles loose</h3><p>Switch up tight ponytails, buns and braids so they aren't pulling on the same spot every day.</p></div>
+    <div class="habit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v3M12 18v3M5 12H3M21 12h-2M7 7L5.5 5.5M18.5 18.5L17 17M7 17l-1.5 1.5M18.5 5.5L17 7"/><circle cx="12" cy="12" r="4"/></svg><h3>Go easy on the heat</h3><p>Use lower heat settings on dryers and irons, and let hair air-dry when you have time.</p></div>
+    <div class="habit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.6" stroke-linecap="round"><path d="M3 15c3-6 15-6 18 0M8 15v3h8v-3"/></svg><h3>Cover up in strong sun</h3><p>A hat is an easy way to shade your scalp on bright days.</p></div>
+  </div>
+  <img class="img-card" src="img/shelf.jpg" alt="" style="margin-top:18px;height:2.25in">
+  <div class="foot"><span>Noyré · The Scalp Care Ritual</span><span>06</span></div>
+</div></section>
+
+<!-- 7 CARE -->
+<section class="page"><div class="pad">
+  <div class="eyebrow">Caring for your Calm Crown</div>
+  <h2>Keep it clean, keep it ready</h2>
+  <div class="rule"></div>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><div><h3>Switch off first</h3><p>Always turn your Calm Crown off before cleaning it.</p></div></div>
+    <div class="step"><div class="num">2</div><div><h3>Wash the head</h3><p>The head is washable. Clean it as described in your instruction leaflet, especially if you use oils or serums.</p></div></div>
+    <div class="step"><div class="num">3</div><div><h3>Let it dry completely</h3><p>Leave the head to air-dry fully before using or storing it.</p></div></div>
+    <div class="step"><div class="num">4</div><div><h3>Store it in its bag</h3><p>Keep your Calm Crown in the included storage bag between uses, so it stays clean and ready to go.</p></div></div>
+  </div>
+  <div class="note">Only the head is described as washable. For the handle, charging and anything else, follow the instruction leaflet in your box.</div>
+  <div class="foot"><span>Noyré · The Scalp Care Ritual</span><span>07</span></div>
+</div></section>
+
+<!-- 8 TRACKER -->
+<section class="page"><div class="pad">
+  <div class="eyebrow">Your 4-week tracker</div>
+  <h2>Tick it off, keep it going</h2>
+  <div class="rule"></div>
+  <p>Print this page and tick a box each time you do your routine.</p>
+  <table class="track">
+    <tr><th>Week</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr>
+    <tr><td>Week 1</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
+    <tr><td>Week 2</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
+    <tr><td>Week 3</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
+    <tr><td>Week 4</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
+  </table>
+  <h3 style="margin-top:34px">Notes</h3>
+  <p style="color:var(--muted);font-size:11px">Your favourite speed, what you paired it with, how it felt.</p>
+  <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+  <div class="foot"><span>Noyré · The Scalp Care Ritual</span><span>08</span></div>
+</div></section>
+
+<!-- 9 BACK -->
+<section class="page back"><div class="pad">
+  <div class="eyebrow">Good to know</div>
+  <h2>Listen to your scalp</h2>
+  <div class="rule"></div>
+  <div class="card">
+    <p>This guide shares general care and routine ideas. It isn't medical advice, and the Calm Crown isn't intended to diagnose, treat, cure or prevent any condition.</p>
+    <p style="margin:0">If you notice sudden or patchy hair shedding, scalp pain, redness, flaking that won't settle, or any other change that worries you, please talk to a doctor or dermatologist.</p>
+  </div>
+  <div class="closing">
+    <div class="brand">Noyré</div>
+    <p>Thank you for making us part of your routine</p>
+  </div>
+</div></section>
+
+</body>
+</html>
