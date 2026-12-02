@@ -95,11 +95,12 @@ Ask once, in one message. Do not start until you have the answers, so the build 
 
 ## One run: how to build a page
 1. **Step 0** questions. Wait for the answers.
-2. Copy the files in `templates/` to a scratch folder. Replace every product-specific word: product name, specs, steps and their pictures, FAQ answers, at-a-glance rows, handles and variant IDs, gift handles, prices (prices stay live from Shopify), sale end date. Use only supported facts.
-3. Build the template JSON from `templates/product.TEMPLATE-REFERENCE.json`: same block order, `media_size` "medium", old Quantity selector hidden, gifts block `disabled` if no gifts.
-4. Preview with Playwright (strip Liquid, load the DM Sans and Playfair fonts), at desktop width and 390 px. Check the quantity selector (select 1, then 2) and the gift lock.
-5. Make the code page: `python3 -I templates/build-code-page.py OUT.html "Title" "1|Block name|Where it goes|file" ...`. Publish it with the Artifact tool as one private page. Give Gabriel the link and the single prompt below.
-6. After Gabriel saves in the editor, **verify on the live store** (below), including a real cart with both options.
+2. **Every product gets its own template** (`product.<slug>.json`), so it is editable in the Shopify theme editor and nothing else changes. This is always step one, never "if needed". Never build on the default `product.json`, the master, or a template another product uses. Create it: theme editor, template dropdown, Products, Create template, slug `<slug>`, based on the master, then Admin > Products > the product > Theme template > pick it > Save. Verify with GraphQL that the product's `templateSuffix` is unique.
+3. Copy the files in `templates/` to a scratch folder. Replace every product-specific word: product name, specs, steps and their pictures, FAQ answers, at-a-glance rows, handles and variant IDs, gift handles, prices (prices stay live from Shopify), sale end date. Use only supported facts.
+4. Build the template JSON from `templates/product.TEMPLATE-REFERENCE.json`: same block order, `media_size` "medium", old Quantity selector hidden, gifts block `disabled` if no gifts.
+5. Preview with Playwright (strip Liquid, load the DM Sans and Playfair fonts), at desktop width and 390 px. Check the quantity selector (select 1, then 2) and the gift lock.
+6. Make the code page: `python3 -I templates/build-code-page.py OUT.html "Title" "1|Block name|Where it goes|file" ...`. Publish it with the Artifact tool as one private page. Give Gabriel the link and the single prompt below.
+7. After Gabriel saves in the editor, **verify on the live store** (below), including a real cart with both options.
 
 **The one prompt for browser Claude** (adapt block names):
 ```
@@ -109,7 +110,7 @@ In the Shopify theme editor (template <slug>), for each block: click Copy code, 
 Hide the old Quantity selector with its eye icon (do not delete). Click Save.
 Then preview the page on desktop and mobile and tell me what you see: quantity options 1 and 2, locked and unlocked gifts, the checkout button, the note under it.
 ```
-Also create the template first if needed: in the editor open the template dropdown, Products, Create template, slug `<slug>`, based on the master. In Admin > Products > the product > Theme template, click the new template and Save.
+The product's own template must already exist (step 2 above) before the prompt is sent.
 
 ## Verification
 Query only the files you need (explicit filenames):
