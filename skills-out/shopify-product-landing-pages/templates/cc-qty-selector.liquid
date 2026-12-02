@@ -1,0 +1,154 @@
+{%- comment -%}
+  Calm Crown quantity selector ("Crown Massager(s)"). Replaces the theme's Quantity selector block on
+  the Calm Crown template only. Place it where the old Quantity selector was (above the free-gifts banner).
+
+  What it does:
+  - Sets the quantity (1 or 2) on the product form, so Add to cart adds that many massagers.
+  - Before the massagers are added, it adds the free gifts for that option to the cart
+    (1 massager: the PDF guide; 2 massagers: PDF guide + Root Oil Applicator + $30 off code).
+    Gifts already in the cart are not added twice.
+  - Tells the free-gifts banner which option is selected (event "cc:qty"), so it can lock/unlock gifts.
+
+  Prices come from Shopify: the massager's price and compare-at price. The 2-pack is 2 x the price.
+  cc_two_off (in cents) is for a future 2-pack discount; keep it 0 unless an active automatic
+  discount really takes that amount off 2 massagers at checkout. With it at 0 the pill reads
+  "3 free gifts" instead of "Save N%".
+{%- endcomment -%}
+{%- assign cc_two_off = 0 -%}
+{%- assign cc_v = product.selected_or_first_available_variant -%}
+{%- assign cc_p1 = cc_v.price -%}
+{%- assign cc_c1 = cc_v.compare_at_price | default: cc_v.price -%}
+{%- assign cc_p2 = cc_p1 | times: 2 | minus: cc_two_off -%}
+{%- assign cc_c2 = cc_c1 | times: 2 -%}
+{%- assign cc_base2 = cc_p1 | times: 2 -%}
+{%- assign cc_save2 = cc_two_off | times: 100 | divided_by: cc_base2 -%}
+{%- assign cc_oil = all_products['noyre-root-oil-applicator'] -%}
+{%- assign cc_pdf = all_products['noyre-the-scalp-care-ritual-pdf-guide'] -%}
+{%- assign cc_code = all_products['noyre-30-gift-card-digital-code'] -%}
+<style>
+.cc-qs{margin:14px 0 6px;border:0;padding:0;font-family:'DM Sans',sans-serif}
+.cc-qs legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cc-qs-opt{position:relative;display:block;cursor:pointer;border:1.5px solid #dfe3ef;border-radius:16px;background:#fff;padding:18px 18px 14px;margin:0 0 18px;transition:border-color .15s,background .15s}
+.cc-qs-opt:last-child{margin-bottom:0}
+.cc-qs-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.cc-qs-opt.is-on{border:2px solid #56658e;background:#f4f6fb;padding:17.5px 17.5px 13.5px}
+.cc-qs-opt input:focus-visible ~ .cc-qs-top .cc-qs-dot{outline:2px solid #1f2433;outline-offset:2px}
+.cc-qs-badge{position:absolute;top:0;right:22px;transform:translateY(-55%);background:#56658e;color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:5px 14px;white-space:nowrap}
+.cc-qs-top{display:flex;align-items:center;gap:14px}
+.cc-qs-dot{flex:0 0 24px;width:24px;height:24px;border-radius:50%;border:2px solid #cdd3e6;background:#fff;box-sizing:border-box}
+.cc-qs-opt.is-on .cc-qs-dot{border:7px solid #56658e}
+.cc-qs-main{flex:1;min-width:0}
+.cc-qs-title{font-size:19px;font-weight:700;color:#1f2433;line-height:1.25}
+.cc-qs-sub{font-size:15px;color:#3f4352;margin-top:3px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cc-qs-save{background:#56658e;color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px}
+.cc-qs-price{text-align:right;white-space:nowrap}
+.cc-qs-price b{display:block;font-size:19px;color:#1f2433}
+.cc-qs-price s{font-size:15px;color:#6b7080}
+.cc-qs-gifts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px dashed #dfe3ef;margin-top:14px;padding-top:12px}
+.cc-qs-free{font-size:13px;font-weight:700;letter-spacing:1.4px;color:#56658e;margin-right:4px}
+.cc-qs-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #dfe3ef;border-radius:999px;padding:3px 12px 3px 3px;font-size:14px;color:#1f2433}
+.cc-qs-chip img,.cc-qs-chip i{width:30px;height:30px;border-radius:50%;background:#eef0f7;object-fit:contain;display:block}
+@media(max-width:749px){
+.cc-qs-opt{padding:16px 14px 12px}.cc-qs-opt.is-on{padding:15.5px 13.5px 11.5px}
+.cc-qs-title,.cc-qs-price b{font-size:17px}.cc-qs-sub{font-size:14px}
+.cc-qs-chip{font-size:13px}
+}
+</style>
+<fieldset class="cc-qs" id="cc-qs" data-variant="{{ cc_v.id }}"
+  data-pdf="{% if cc_pdf.available %}{{ cc_pdf.selected_or_first_available_variant.id }}{% endif %}"
+  data-oil="{% if cc_oil.available %}{{ cc_oil.selected_or_first_available_variant.id }}{% endif %}"
+  data-code="{% if cc_code.available %}{{ cc_code.selected_or_first_available_variant.id }}{% endif %}">
+  <legend>Choose how many Crown Massagers</legend>
+
+  <label class="cc-qs-opt" data-qty="1">
+    <input type="radio" name="cc-qs-qty" value="1">
+    <div class="cc-qs-top">
+      <span class="cc-qs-dot" aria-hidden="true"></span>
+      <div class="cc-qs-main">
+        <div class="cc-qs-title">1 Crown Massager</div>
+        <div class="cc-qs-sub">Just for you</div>
+      </div>
+      <div class="cc-qs-price"><b>{{ cc_p1 | money }}</b>{%- if cc_c1 > cc_p1 -%}<s><span class="visually-hidden">Regular price </span>{{ cc_c1 | money }}</s>{%- endif -%}</div>
+    </div>
+    {%- if cc_pdf.available -%}
+    <div class="cc-qs-gifts">
+      <span class="cc-qs-free">FREE</span>
+      <span class="cc-qs-chip">{%- if cc_pdf.featured_image -%}<img src="{{ cc_pdf.featured_image | image_url: width: 80 }}" alt="" width="30" height="30" loading="lazy">{%- else -%}<i></i>{%- endif -%}Scalp Care Ritual Guide</span>
+    </div>
+    {%- endif -%}
+  </label>
+
+  <label class="cc-qs-opt" data-qty="2">
+    <input type="radio" name="cc-qs-qty" value="2" checked>
+    <span class="cc-qs-badge">Buy one, gift one</span>
+    <div class="cc-qs-top">
+      <span class="cc-qs-dot" aria-hidden="true"></span>
+      <div class="cc-qs-main">
+        <div class="cc-qs-title">2 Crown Massagers</div>
+        <div class="cc-qs-sub">One for you + one to gift{%- if cc_save2 > 0 -%}<span class="cc-qs-save">Save {{ cc_save2 }}%</span>{%- else -%}<span class="cc-qs-save">3 free gifts</span>{%- endif -%}</div>
+      </div>
+      <div class="cc-qs-price"><b>{{ cc_p2 | money }}</b>{%- if cc_c2 > cc_p2 -%}<s><span class="visually-hidden">Regular price </span>{{ cc_c2 | money }}</s>{%- endif -%}</div>
+    </div>
+    <div class="cc-qs-gifts">
+      <span class="cc-qs-free">FREE</span>
+      {%- if cc_oil.available -%}<span class="cc-qs-chip">{%- if cc_oil.featured_image -%}<img src="{{ cc_oil.featured_image | image_url: width: 80 }}" alt="" width="30" height="30" loading="lazy">{%- else -%}<i></i>{%- endif -%}Root Oil Applicator</span>{%- endif -%}
+      {%- if cc_pdf.available -%}<span class="cc-qs-chip">{%- if cc_pdf.featured_image -%}<img src="{{ cc_pdf.featured_image | image_url: width: 80 }}" alt="" width="30" height="30" loading="lazy">{%- else -%}<i></i>{%- endif -%}Scalp Care Ritual Guide</span>{%- endif -%}
+      {%- if cc_code.available -%}<span class="cc-qs-chip">{%- if cc_code.featured_image -%}<img src="{{ cc_code.featured_image | image_url: width: 80 }}" alt="" width="30" height="30" loading="lazy">{%- else -%}<i></i>{%- endif -%}$30 Off Code</span>{%- endif -%}
+    </div>
+  </label>
+</fieldset>
+<script>
+(function(){
+  var box=document.getElementById('cc-qs');
+  if(!box||box.__ccQs)return;box.__ccQs=1;
+  var scope=box.closest('.shopify-section')||document;
+  function form(){return scope.querySelector('form[data-type="add-to-cart-form"]')||document.querySelector('form[data-type="add-to-cart-form"]')}
+  function qty(){var r=box.querySelector('input:checked');return r?parseInt(r.value,10):1}
+  function setFormQty(q){
+    var f=form();if(!f)return;
+    var ins=[].slice.call(f.elements).filter(function(el){return el.name==='quantity'});
+    if(!ins.length){var h=document.createElement('input');h.type='hidden';h.name='quantity';f.appendChild(h);ins=[h]}
+    ins.forEach(function(el){el.value=q});
+  }
+  function sync(){
+    var q=qty();
+    box.querySelectorAll('.cc-qs-opt').forEach(function(o){o.classList.toggle('is-on',o.getAttribute('data-qty')==String(q))});
+    setFormQty(q);
+    window.ccQty=q;
+    document.dispatchEvent(new CustomEvent('cc:qty',{detail:{qty:q}}));
+  }
+  box.addEventListener('change',sync);
+  sync();
+  document.addEventListener('DOMContentLoaded',sync);
+
+  function giftsFor(q){
+    var g=[box.dataset.pdf];
+    if(q>=2){g.push(box.dataset.oil,box.dataset.code)}
+    return g.filter(Boolean).map(Number);
+  }
+  var pass=false;
+  // Intercept the Add to cart click (before the theme submits the form), add the gifts, then click again.
+  document.addEventListener('click',function(e){
+    var f=form();if(!f)return;
+    var btn=e.target.closest&&e.target.closest('[type="submit"][name="add"]');
+    if(!btn||btn.form!==f)return;
+    var q=qty();setFormQty(q);
+    if(pass)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(btn.__ccBusy)return;btn.__ccBusy=1;btn.classList.add('loading');
+    var want=giftsFor(q);
+    function go(){
+      btn.__ccBusy=0;btn.classList.remove('loading');
+      pass=true;try{btn.click()}finally{pass=false}
+    }
+    fetch('/cart.js',{headers:{Accept:'application/json'}}).then(function(r){return r.json()}).then(function(cart){
+      var have=cart.items.map(function(i){return i.variant_id});
+      var items=want.filter(function(id){return have.indexOf(id)<0}).map(function(id){return{id:id,quantity:1,properties:{_gift:'Crown Massager'}}});
+      if(!items.length)return;
+      return fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({items:items})});
+    }).catch(function(){}).then(go);
+  },true);
+  // Whatever submits the form, make sure it carries the selected quantity.
+  document.addEventListener('submit',function(e){if(e.target===form())setFormQty(qty())},true);
+})();
+</script>
