@@ -76,11 +76,11 @@
 
   <label class="cc-qs-opt" data-qty="2">
     <input type="radio" name="cc-qs-qty" value="2" checked>
-    {%- if tk_half > 0 -%}<span class="cc-qs-badge">Buy 1, Get 1 50% Off</span>{%- endif -%}
+    {%- if tk_half > 0 -%}<span class="cc-qs-badge">Best value</span>{%- endif -%}
     <div class="cc-qs-top">
       <span class="cc-qs-dot" aria-hidden="true"></span>
       <div class="cc-qs-main">
-        <div class="cc-qs-title">2 Thermaknees</div>
+        <div class="cc-qs-title">{%- if tk_half > 0 -%}Buy 1, Get 1 50% Off{%- else -%}2 Thermaknees{%- endif -%}</div>
         <div class="cc-qs-sub">One for you + one to gift{%- if tk_half > 0 -%}<span class="cc-qs-save">Save {{ cc_save2 }}%</span>{%- endif -%}</div>
       </div>
       <div class="cc-qs-price"><b>{{ cc_p2 | money }}</b>{%- if cc_c2 > cc_p2 -%}<s><span class="visually-hidden">Regular price </span>{{ cc_c2 | money }}</s>{%- endif -%}</div>
