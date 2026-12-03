@@ -65,8 +65,9 @@
 
 .tk-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;list-style:none;margin:8px 0 28px;padding:0}
 .tk-steps li{margin:0}
-.tk-steps .tk-ph{aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#eef0f7;margin:0 0 16px}
-.tk-steps .tk-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tk-steps .tk-ph{aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:#eef0f7;margin:0 0 16px}
+/* The step pictures have their own heading and level labels; the crop shows only the photo part. */
+.tk-steps .tk-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 64%;display:block}
 .tk-steps .n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#6c7ba2;color:#fff;font-size:14px;font-weight:700;margin:0 0 8px}
 .tk-steps h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:22px;color:#1f2433;margin:0 0 6px}
 .tk-steps p{margin:0;font-size:16px;line-height:1.6}
