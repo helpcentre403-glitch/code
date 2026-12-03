@@ -1,0 +1,170 @@
+{%- comment -%}
+  Thermaknee landing sections (below the product). Facts only from the Shopify product description.
+  Step pictures: upload 3 images to Shopify Admin > Content > Files with exactly these file names.
+  Until a picture exists, that step shows without a picture.
+{%- endcomment -%}
+{%- assign tk_s1 = images['thermaknee-step-1.jpg'] -%}
+{%- assign tk_s2 = images['thermaknee-step-2.jpg'] -%}
+{%- assign tk_s3 = images['thermaknee-step-3.jpg'] -%}
+{%- assign cc_m2 = product.media[1].preview_image -%}
+<style>
+.cc-wrap{font-family:'DM Sans',sans-serif;color:#3a3a3a;letter-spacing:.3px;background:#fafbfd}
+.cc-sec{max-width:1100px;margin:0 auto;padding:56px 20px}
+.cc-sec--narrow{max-width:760px}
+.cc-h2{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:#1f2433;font-size:40px;line-height:1.12;letter-spacing:-.4px;margin:0 0 18px}
+.cc-p{font-size:16px;line-height:1.65;margin:0 0 14px}
+.cc-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.cc-img{width:100%;height:auto;display:block;border-radius:16px}
+.cc-btn{display:inline-block;background:#6c7ba2;color:#fff!important;text-decoration:none;border:0;border-radius:999px;padding:15px 34px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;margin-top:10px}
+.cc-btn:hover{background:#59678c}
+.cc-steps{list-style:none;margin:0 0 10px;padding:0}
+.cc-steps li{display:grid;grid-template-columns:36px 1fr;gap:4px 10px;margin:0 0 20px}
+.cc-steps .n{font-family:'DM Sans',sans-serif;font-size:24px;color:#6c7ba2;line-height:1.2}
+.cc-steps h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:22px;color:#1f2433;margin:0 0 4px}
+.cc-steps p{grid-column:2;margin:0;font-size:16px;line-height:1.6}
+.cc-panel{background:#eef0f7;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.cc-pill{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:16px 18px;font-weight:500;color:#1f2433}
+.cc-pill b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#6c7ba2;color:#fff;font-size:13px;flex:0 0 26px}
+.cc-feat{list-style:none;margin:0 0 8px;padding:0}
+.cc-feat li{display:grid;grid-template-columns:28px 1fr;gap:2px 10px;margin:0 0 16px}
+.cc-feat svg{width:22px;height:22px;margin-top:1px}
+.cc-feat strong{display:block;color:#1f2433;font-size:16px}
+.cc-feat span{grid-column:2;font-size:14px;line-height:1.5;color:#555}
+.cc-ul{position:relative;display:inline-block}
+.cc-ul:after{content:"";position:absolute;left:-2%;right:-2%;bottom:-6px;height:8px;border-bottom:2px solid #6c7ba2;border-radius:0 0 60% 40%}
+.cc-table{border:1px solid #6c7ba2;border-radius:10px;overflow:hidden;background:#eef0f7}
+.cc-row{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border-top:1px solid #d6dbea;font-size:15px}
+.cc-row:first-child{border-top:0}
+.cc-row span:first-child{display:flex;align-items:center;gap:8px;color:#1f2433}
+.cc-row span:last-child{color:#555;text-align:right}
+.cc-row svg{width:16px;height:16px;flex:0 0 16px}
+.cc-note{display:flex;gap:16px;align-items:flex-start;background:#eef0f7;border:1px solid #d6dbea;border-radius:12px;padding:20px 22px}
+.cc-note svg{flex:0 0 34px;width:34px;height:34px}
+.cc-note h3{margin:0 0 4px;color:#6c7ba2;font-size:18px;font-weight:700}
+.cc-note p{margin:0;font-size:14px;line-height:1.55}
+.cc-faq details{border-top:1px solid #e3e5ec}
+.cc-faq details:last-child{border-bottom:1px solid #e3e5ec}
+.cc-faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 2px;font-size:16px;color:#1f2433}
+.cc-faq summary::-webkit-details-marker{display:none}
+.cc-faq summary:after{content:"+";color:#6c7ba2;font-size:20px;line-height:1}
+.cc-faq details[open] summary:after{content:"\2013"}
+.cc-faq details p{margin:0 0 16px;font-size:15px;line-height:1.6;color:#555}
+.cc-cta{background:#eef0f7;text-align:center}
+.cc-cta .cc-p{color:#555}
+.cc-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 44px;padding:22px 20px;background:#eef0f7;border-top:1px solid #dfe3ef;font-size:14px;color:#1f2433}
+.cc-strip span{display:inline-flex;align-items:center;gap:8px}
+.cc-strip svg{width:20px;height:20px}
+@media(max-width:749px){
+.cc-sec{padding:40px 18px}
+.cc-h2{font-size:32px}
+.cc-grid{grid-template-columns:1fr;gap:28px}
+.cc-grid--rev > :first-child{order:2}
+.cc-center-m{text-align:center}
+.cc-strip{gap:12px 22px;justify-content:flex-start}
+.cc-strip span{width:calc(50% - 12px)}
+}
+
+.tk-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;list-style:none;margin:8px 0 28px;padding:0}
+.tk-steps li{margin:0}
+.tk-steps .tk-ph{aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#eef0f7;margin:0 0 16px}
+.tk-steps .tk-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tk-steps .n{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#6c7ba2;color:#fff;font-size:14px;font-weight:700;margin:0 0 8px}
+.tk-steps h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;font-size:22px;color:#1f2433;margin:0 0 6px}
+.tk-steps p{margin:0;font-size:16px;line-height:1.6}
+.tk-center{text-align:center}
+.tk-feat{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;max-width:820px;margin:0 auto 8px;text-align:left}
+@media(max-width:749px){
+.tk-steps{grid-template-columns:1fr;gap:30px}
+.tk-feat{grid-template-columns:1fr}
+}
+</style>
+<div class="cc-wrap">
+
+  <section class="cc-sec">
+    <h2 class="cc-h2 tk-center">Three steps, start to finish.</h2>
+    <ol class="tk-steps">
+          <li>{%- if tk_s1 -%}<div class="tk-ph"><img src="{{ tk_s1 | image_url: width: 800 }}" alt="{{ tk_s1.alt | escape }}" width="800" height="800" loading="lazy"></div>{%- endif -%}<span class="n">1</span><h3>Wrap it on.</h3><p>Fit the adjustable wrap around your knee and fasten it snug. It also fits an elbow or shoulder.</p></li>
+          <li>{%- if tk_s2 -%}<div class="tk-ph"><img src="{{ tk_s2 | image_url: width: 800 }}" alt="{{ tk_s2.alt | escape }}" width="800" height="800" loading="lazy"></div>{%- endif -%}<span class="n">2</span><h3>Choose your heat.</h3><p>Pick one of <strong>4 heat levels</strong>. The LED screen shows your setting.</p></li>
+          <li>{%- if tk_s3 -%}<div class="tk-ph"><img src="{{ tk_s3 | image_url: width: 800 }}" alt="{{ tk_s3.alt | escape }}" width="800" height="800" loading="lazy"></div>{%- endif -%}<span class="n">3</span><h3>Add vibration.</h3><p>Pick one of <strong>4 vibration modes</strong>, then sit back and relax.</p></li>
+    </ol>
+    <div class="tk-center"><a href="#" class="cc-btn cc-top">Start my routine</a></div>
+  </section>
+
+  <section class="cc-sec">
+    <div class="cc-grid">
+      <div>{%- if cc_m2 -%}<img class="cc-img" src="{{ cc_m2 | image_url: width: 1100 }}" alt="{{ cc_m2.alt | escape }}" width="1024" height="1024" loading="lazy">{%- endif -%}</div>
+      <div>
+        <h2 class="cc-h2">Warmth that goes where you go</h2>
+        <p class="cc-p">The Thermaknee is a <strong>cordless</strong> heated massager with an <strong>adjustable wrap</strong>. It fits your knee, and it also works for your elbow or shoulder.</p>
+        <p class="cc-p">Choose from <strong>4 heat levels</strong> and <strong>4 vibration modes</strong>, and check your setting on the easy-to-read LED screen.</p>
+        <p class="cc-p">It recharges by <strong>USB-C</strong>, so you can wear it at home, at the office, or while you travel.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cc-sec tk-center">
+    <h2 class="cc-h2">Everything in <span class="cc-ul">one wrap</span></h2>
+    <ul class="cc-feat tk-feat">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4c-2 2.5 2 4.5 0 7s2 4.5 0 7M12 4c-2 2.5 2 4.5 0 7s2 4.5 0 7M16 4c-2 2.5 2 4.5 0 7s2 4.5 0 7"/></svg><strong>4 heat levels</strong><span>Warmth that suits you.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l2-5 4 10 3-7 2 2h4"/></svg><strong>4 vibration modes</strong><span>For a gentle massage.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><strong>Easy-to-read LED screen</strong><span>See your heat and vibration setting.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M12.5 8l-2 4h3l-2 4"/></svg><strong>Cordless, USB-C rechargeable</strong><span>No cord while you wear it.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M7 8l-3 4 3 4M17 8l3 4-3 4"/></svg><strong>Adjustable wrap</strong><span>For a snug fit.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg><strong>Knee, elbow or shoulder</strong><span>One wrap for all three.</span></li>
+    </ul>
+    <div><a href="#" class="cc-btn cc-top">Get the Thermaknee</a></div>
+  </section>
+
+  <section class="cc-sec cc-sec--narrow">
+    <h2 class="cc-h2">The Thermaknee <span class="cc-ul">at a glance</span></h2>
+    <div class="cc-table">
+      {%- assign cc_check = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#6c7ba2" stroke-width="1.5"/><path d="M6.3 10.2l2.4 2.3 5-5" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' -%}
+      <div class="cc-row"><span>{{ cc_check }}Heat</span><span>4 levels</span></div>
+      <div class="cc-row"><span>{{ cc_check }}Vibration</span><span>4 modes</span></div>
+      <div class="cc-row"><span>{{ cc_check }}Display</span><span>LED screen</span></div>
+      <div class="cc-row"><span>{{ cc_check }}Power</span><span>Cordless, rechargeable by USB-C</span></div>
+      <div class="cc-row"><span>{{ cc_check }}Fit</span><span>Adjustable wrap</span></div>
+      <div class="cc-row"><span>{{ cc_check }}Use on</span><span>Knee, elbow or shoulder</span></div>
+    </div>
+  </section>
+
+  <section class="cc-sec cc-sec--narrow">
+    <div class="cc-note">
+      <svg viewBox="0 0 34 34" fill="none" stroke="#6c7ba2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3.6 2.6 4.4-.3 1.4 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.4 4.2-4.4-.3L17 32l-3.6-2.6-4.4.3-1.4-4.2-3.6-2.6 1.4-4.2-1.4-4.2 3.6-2.6 1.4-4.2 4.4.3z"/><path d="M12 17.2l3.4 3.2 6.6-6.8"/></svg>
+      <div><h3>30-day returns</h3><p>Free shipping on your order. Eligible items can be returned within 30 days for store credit equal to the amount you paid.</p></div>
+    </div>
+  </section>
+
+  <section class="cc-sec cc-sec--narrow cc-faq">
+    <h2 class="cc-h2">Questions</h2>
+    <details><summary>Is it cordless?</summary><p>Yes. The Thermaknee is cordless and recharges by USB-C.</p></details>
+    <details><summary>How many heat levels are there?</summary><p>Four, so you can choose the warmth that suits you.</p></details>
+    <details><summary>Does it vibrate?</summary><p>Yes. It has four vibration modes for a gentle massage.</p></details>
+    <details><summary>Can I use it on other areas?</summary><p>Yes. The adjustable wrap fits your knee, and it also works for your elbow or shoulder.</p></details>
+    <details><summary>How do I see my setting?</summary><p>The easy-to-read LED screen shows it.</p></details>
+    <details><summary>Where can I wear it?</summary><p>At home, at the office, or while you travel.</p></details>
+    <details><summary>How long does shipping take?</summary><p>Estimated delivery is 6 to 8 days.</p></details>
+    <details><summary>What if it's not for me?</summary><p>Eligible items can be returned within 30 days for store credit equal to the amount you paid.</p></details>
+  </section>
+
+  <section class="cc-sec cc-cta" style="max-width:none">
+    <h2 class="cc-h2">Meet the Thermaknee.</h2>
+    <p class="cc-p">Cordless. 4 heat levels. 4 vibration modes.</p>
+    <a href="#" class="cc-btn cc-top">Get the Thermaknee for {{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }}</a>
+  </section>
+  <div class="cc-strip">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>Free shipping</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Delivery in 6–8 days</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>30-day returns</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure checkout</span>
+  </div>
+
+</div>
+<script>
+(function(){
+  document.querySelectorAll('.cc-top').forEach(function(a){
+    if(a.__cc)return;a.__cc=1;
+    a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector('.product__info-wrapper')||document.body;t.scrollIntoView({behavior:'smooth',block:'start'})});
+  });
+})();
+</script>

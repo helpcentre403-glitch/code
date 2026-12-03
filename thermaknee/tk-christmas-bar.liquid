@@ -1,0 +1,52 @@
+{%- comment -%} Christmas sale countdown bar for the Thermaknee page. Set the real sale end below (store time zone is Chicago, -06:00). The bar hides itself once the sale has ended. {%- endcomment -%}
+{%- assign cc_sale_end = '2026-12-25T23:59:00-06:00' -%}
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+.cc-xbar{width:100vw;margin-left:calc(50% - 50vw);background:linear-gradient(90deg,#4b5778 0%,#6c7ba2 55%,#7d8bb1 100%);color:#fff;font-family:'DM Sans',sans-serif}
+.cc-xbar-in{display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 16px}
+.cc-xbar-txt{text-align:center;line-height:1.15}
+.cc-xbar-t{display:block;font-size:20px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.cc-xbar-s{display:block;font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;opacity:.95;margin-top:2px}
+.cc-xbar-clock{display:flex;align-items:flex-start;gap:2px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:5px 8px 4px}
+.cc-xbar-u{display:flex;flex-direction:column;align-items:center;min-width:36px}
+.cc-xbar-u b{font-size:28px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.cc-xbar-u small{font-size:11px;letter-spacing:.6px;text-transform:uppercase;opacity:.8;margin-top:3px}
+.cc-xbar-sep{font-size:24px;font-weight:700;line-height:1;opacity:.85;padding-top:1px}
+@media(max-width:749px){
+.cc-xbar-in{gap:10px;padding:9px 10px}
+.cc-xbar-t{font-size:16px}
+.cc-xbar-s{font-size:10px}
+.cc-xbar-days{display:block}
+.cc-xbar-dot{display:none}
+.cc-xbar-u{min-width:28px}
+.cc-xbar-u b{font-size:22px}
+.cc-xbar-u small{font-size:9px}
+.cc-xbar-sep{font-size:19px}
+}
+</style>
+<div class="cc-xbar" data-end="{{ cc_sale_end }}" role="timer" aria-live="off">
+  <div class="cc-xbar-in">
+    <div class="cc-xbar-txt"><span class="cc-xbar-t">Christmas Sale</span><span class="cc-xbar-s"><span class="cc-xbar-days">Ends in -- days</span><span class="cc-xbar-dot"> &middot; </span>Buy 1, get 1 50% off</span></div>
+    <div class="cc-xbar-clock" aria-label="Hours, minutes and seconds left after the days shown">
+      <div class="cc-xbar-u"><b data-u="h">00</b><small>Hrs</small></div><span class="cc-xbar-sep">:</span>
+      <div class="cc-xbar-u"><b data-u="m">00</b><small>Min</small></div><span class="cc-xbar-sep">:</span>
+      <div class="cc-xbar-u"><b data-u="s">00</b><small>Sec</small></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  if(window.__ccXbar)return;window.__ccXbar=1;
+  function pad(n){return (n<10?'0':'')+n}
+  function tick(){
+    var els=document.querySelectorAll('.cc-xbar[data-end]');
+    for(var i=0;i<els.length;i++){
+      var el=els[i],left=new Date(el.getAttribute('data-end')).getTime()-Date.now();
+      if(!(left>0)){el.style.display='none';continue}
+      var s=Math.floor(left/1000),d=Math.floor(s/86400),v={h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+      for(var k in v){var b=el.querySelector('[data-u="'+k+'"]');if(b)b.textContent=pad(v[k])}var dl=el.querySelector('.cc-xbar-days');if(dl)dl.textContent=d>1?'Ends in '+d+' days':(d===1?'Ends in 1 day':'Ends today')
+    }
+  }
+  tick();setInterval(tick,1000);
+})();
+</script>
