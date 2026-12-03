@@ -1,11 +1,10 @@
 {%- comment -%}
   Thermaknee landing sections (below the product). Facts only from the Shopify product description.
-  Step pictures: upload 3 images to Shopify Admin > Content > Files with exactly these file names.
-  Until a picture exists, that step shows without a picture.
+  Step pictures: Shopify Files (uploaded Dec 3, 2026). Leave a URL empty to show that step without a picture.
 {%- endcomment -%}
-{%- assign tk_s1 = images['thermaknee-step-1.jpg'] -%}
-{%- assign tk_s2 = images['thermaknee-step-2.jpg'] -%}
-{%- assign tk_s3 = images['thermaknee-step-3.jpg'] -%}
+{%- assign tk_s1 = 'https://cdn.shopify.com/s/files/1/0633/8307/6977/files/Screenshot_2026-12-03_at_2.55.34_PM.png?v=1796331343' -%}
+{%- assign tk_s2 = 'https://cdn.shopify.com/s/files/1/0633/8307/6977/files/Screenshot_2026-12-03_at_2.54.40_PM.png?v=1796331288' -%}
+{%- assign tk_s3 = 'https://cdn.shopify.com/s/files/1/0633/8307/6977/files/Screenshot_2026-12-03_at_2.56.01_PM.png?v=1796331368' -%}
 {%- assign cc_m2 = product.media[1].preview_image -%}
 <style>
 .cc-wrap{font-family:'DM Sans',sans-serif;color:#3a3a3a;letter-spacing:.3px;background:#fafbfd}
@@ -83,9 +82,9 @@
   <section class="cc-sec">
     <h2 class="cc-h2 tk-center">Three steps, start to finish.</h2>
     <ol class="tk-steps">
-          <li>{%- if tk_s1 -%}<div class="tk-ph"><img src="{{ tk_s1 | image_url: width: 800 }}" alt="{{ tk_s1.alt | escape }}" width="800" height="800" loading="lazy"></div>{%- endif -%}<span class="n">1</span><h3>Wrap it on.</h3><p>Fit the adjustable wrap around your knee and fasten it snug. It also fits an elbow or shoulder.</p></li>
-          <li>{%- if tk_s2 -%}<div class="tk-ph"><img src="{{ tk_s2 | image_url: width: 800 }}" alt="{{ tk_s2.alt | escape }}" width="800" height="800" loading="lazy"></div>{%- endif -%}<span class="n">2</span><h3>Choose your heat.</h3><p>Pick one of <strong>4 heat levels</strong>. The LED screen shows your setting.</p></li>
-          <li>{%- if tk_s3 -%}<div class="tk-ph"><img src="{{ tk_s3 | image_url: width: 800 }}" alt="{{ tk_s3.alt | escape }}" width="800" height="800" loading="lazy"></div>{%- endif -%}<span class="n">3</span><h3>Add vibration.</h3><p>Pick one of <strong>4 vibration modes</strong>, then sit back and relax.</p></li>
+          <li>{%- if tk_s1 != blank -%}<div class="tk-ph"><img src="{{ tk_s1 }}&width=800" alt="Step 1: wrapping the Thermaknee on" width="800" height="800" loading="lazy"></div>{%- endif -%}<span class="n">1</span><h3>Wrap it on.</h3><p>Fit the adjustable wrap around your knee and fasten it snug. It also fits an elbow or shoulder.</p></li>
+          <li>{%- if tk_s2 != blank -%}<div class="tk-ph"><img src="{{ tk_s2 }}&width=800" alt="Step 2: choosing the heat" width="800" height="800" loading="lazy"></div>{%- endif -%}<span class="n">2</span><h3>Choose your heat.</h3><p>Pick one of <strong>4 heat levels</strong>. The LED screen shows your setting.</p></li>
+          <li>{%- if tk_s3 != blank -%}<div class="tk-ph"><img src="{{ tk_s3 }}&width=800" alt="Step 3: choosing the vibration" width="800" height="800" loading="lazy"></div>{%- endif -%}<span class="n">3</span><h3>Add vibration.</h3><p>Pick one of <strong>4 vibration modes</strong>, then sit back and relax.</p></li>
     </ol>
     <div class="tk-center"><a href="#" class="cc-btn cc-top">Start my routine</a></div>
   </section>
