@@ -1,6 +1,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+{%- comment -%} Christmas touches on this page turn off by themselves after Dec 25 (tk_xmas_on). {%- endcomment -%}
+{%- assign tk_xmas_on = false -%}{%- assign tk_xnow = 'now' | date: '%s' | plus: 0 -%}{%- assign tk_xend = '2026-12-25T23:59:00-06:00' | date: '%s' | plus: 0 -%}{%- if tk_xnow < tk_xend -%}{%- assign tk_xmas_on = true -%}{%- endif -%}
+{%- if tk_xmas_on -%}
+<style>
+/* Christmas: small holly sprig after the product title */
+body:has(.cc-pdp) .product__title h1::after,body:has(.cc-pdp) .product__title h2::after{content:"";display:inline-block;width:.85em;height:.68em;margin-left:.22em;vertical-align:.02em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2032%22%3E%3Cpath%20d%3D%22M19%2017C14%209%206%209%202%2012c3%201%203%204%202%206%203-1%205%201%205%204%203-3%207-3%2010-5z%22%20fill%3D%22%232f7d52%22/%3E%3Cpath%20d%3D%22M21%2017c5-8%2013-8%2017-5-3%201-3%204-2%206-3-1-5%201-5%204-3-3-7-3-10-5z%22%20fill%3D%22%233a9363%22/%3E%3Cpath%20d%3D%22M5%2013.5c5%200%2010%201.5%2014%203.5M35%2013.5c-5%200-10%201.5-14%203.5%22%20stroke%3D%22%23235e3d%22%20stroke-width%3D%22.8%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2220%22%20r%3D%223.4%22%20fill%3D%22%23c8373b%22/%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2220.5%22%20r%3D%223.4%22%20fill%3D%22%23d6453f%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2215.5%22%20r%3D%223.4%22%20fill%3D%22%23b92f35%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2219%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2219.5%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%2214.5%22%20r%3D%221%22%20fill%3D%22%23fff%22%20opacity%3D%22.55%22/%3E%3C/svg%3E") no-repeat center/contain}
+</style>
+{%- endif -%}
 <style>
 /* Thermaknee page only: this block renders only on templates/product.thermaknee.json */
 body:has(.cc-pdp) .product__info-wrapper{font-family:'DM Sans',sans-serif;letter-spacing:.3px}

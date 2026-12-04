@@ -11,6 +11,8 @@
   1 = $89.99, 2 = $134.99, 3 = $224.98 (before the storewide 10% discount).
   After tk_deal_end the deal prices are no longer shown (the discount ends at the same time).
 {%- endcomment -%}
+{%- comment -%} Christmas lights around option 2 turn off by themselves after Dec 25. {%- endcomment -%}
+{%- assign tk_xmas_on = false -%}{%- assign tk_xnow = 'now' | date: '%s' | plus: 0 -%}{%- assign tk_xend = '2026-12-25T23:59:00-06:00' | date: '%s' | plus: 0 -%}{%- if tk_xnow < tk_xend -%}{%- assign tk_xmas_on = true -%}{%- endif -%}
 {%- assign tk_deal_end = '2026-12-25T23:59:00-06:00' -%}
 {%- assign tk_now = 'now' | date: '%s' | plus: 0 -%}
 {%- assign tk_end = tk_deal_end | date: '%s' | plus: 0 -%}
@@ -32,7 +34,18 @@
 .cc-qs-opt input{position:absolute;opacity:0;width:1px;height:1px}
 .cc-qs-opt.is-on{border:2px solid #56658e;background:#f4f6fb;padding:17.5px 17.5px 13.5px}
 .cc-qs-opt input:focus-visible ~ .cc-qs-top .cc-qs-dot{outline:2px solid #1f2433;outline-offset:2px}
-.cc-qs-badge{position:absolute;top:0;right:22px;transform:translateY(-55%);background:#56658e;color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:5px 14px;white-space:nowrap}
+/* Christmas lights around the Buy 1, Get 1 card */
+.tk-lights{position:absolute;inset:-6px;pointer-events:none;z-index:1;overflow:visible}
+.tk-lights svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tk-lights .w{fill:none;stroke:#2d4a3a;stroke-width:1.2;opacity:.55}
+.tk-lights .b{fill:none;stroke-width:7.5;stroke-linecap:round;animation:tkTw 2.4s ease-in-out infinite}
+.tk-lights .b1{stroke:#d6453f;filter:drop-shadow(0 0 3px rgba(214,69,63,.75))}
+.tk-lights .b2{stroke:#e8b64c;filter:drop-shadow(0 0 3px rgba(232,182,76,.8));animation-delay:.6s}
+.tk-lights .b3{stroke:#2f9160;filter:drop-shadow(0 0 3px rgba(47,145,96,.7));animation-delay:1.2s}
+.tk-lights .b4{stroke:#6c7ba2;filter:drop-shadow(0 0 3px rgba(108,123,162,.75));animation-delay:1.8s}
+@keyframes tkTw{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.tk-lights .b{animation:none}}
+.cc-qs-badge{z-index:2;position:absolute;top:0;right:22px;transform:translateY(-55%);background:#56658e;color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:5px 14px;white-space:nowrap}
 .cc-qs-top{display:flex;align-items:center;gap:14px}
 .cc-qs-dot{flex:0 0 24px;width:24px;height:24px;border-radius:50%;border:2px solid #cdd3e6;background:#fff;box-sizing:border-box}
 .cc-qs-opt.is-on .cc-qs-dot{border:7px solid #56658e}
@@ -75,6 +88,7 @@
   </label>
 
   <label class="cc-qs-opt" data-qty="2">
+    {%- if tk_xmas_on -%}<span class="tk-lights" aria-hidden="true"></span>{%- endif -%}
     <input type="radio" name="cc-qs-qty" value="2" checked>
     {%- if tk_half > 0 -%}<span class="cc-qs-badge">Best value</span>{%- endif -%}
     <div class="cc-qs-top">
@@ -119,6 +133,20 @@
     window.ccQty=q;
     document.dispatchEvent(new CustomEvent('cc:qty',{detail:{qty:q}}));
   }
+  // Christmas lights: a rounded-rectangle wire with bulbs, sized to the card.
+  function lights(){
+    box.querySelectorAll('.tk-lights').forEach(function(el){
+      var w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
+      var r=20,gap=22,p=2*(w+h)-8*r+2*Math.PI*r,n=Math.max(8,Math.round(p/gap/4)*4),step=p/n;
+      var rect='<rect x="0" y="0" width="'+w+'" height="'+h+'" rx="'+r+'" ry="'+r+'"';
+      var s='<svg viewBox="0 0 '+w+' '+h+'">'+rect+' class="w"/>';
+      for(var i=1;i<=4;i++)s+=rect+' class="b b'+i+'" stroke-dasharray="0 '+(step*4)+'" stroke-dashoffset="'+(-step*(i-1))+'"/>';
+      el.innerHTML=s+'</svg>';
+    });
+  }
+  lights();
+  if(window.ResizeObserver){var ro=new ResizeObserver(lights);box.querySelectorAll('.tk-lights').forEach(function(el){ro.observe(el)})}
+  else window.addEventListener('resize',lights);
   box.addEventListener('change',sync);
   sync();
   document.addEventListener('DOMContentLoaded',sync);
