@@ -34,17 +34,18 @@
 .cc-qs-opt input{position:absolute;opacity:0;width:1px;height:1px}
 .cc-qs-opt.is-on{border:2px solid #56658e;background:#f4f6fb;padding:17.5px 17.5px 13.5px}
 .cc-qs-opt input:focus-visible ~ .cc-qs-top .cc-qs-dot{outline:2px solid #1f2433;outline-offset:2px}
-/* Christmas lights around the Buy 1, Get 1 card */
-.tk-lights{position:absolute;inset:-6px;pointer-events:none;z-index:1;overflow:visible}
+/* Christmas lights: drawn around the option the shopper clicks (none on first load) */
+.cc-qs-opt.has-lights{z-index:3}
+.tk-lights{position:absolute;inset:-5px;pointer-events:none;z-index:1}
 .tk-lights svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.tk-lights .w{fill:none;stroke:#2d4a3a;stroke-width:1.2;opacity:.55}
-.tk-lights .b{fill:none;stroke-width:7.5;stroke-linecap:round;animation:tkTw 2.4s ease-in-out infinite}
-.tk-lights .b1{stroke:#d6453f;filter:drop-shadow(0 0 3px rgba(214,69,63,.75))}
-.tk-lights .b2{stroke:#e8b64c;filter:drop-shadow(0 0 3px rgba(232,182,76,.8));animation-delay:.6s}
-.tk-lights .b3{stroke:#2f9160;filter:drop-shadow(0 0 3px rgba(47,145,96,.7));animation-delay:1.2s}
-.tk-lights .b4{stroke:#6c7ba2;filter:drop-shadow(0 0 3px rgba(108,123,162,.75));animation-delay:1.8s}
-@keyframes tkTw{0%,100%{opacity:1}50%{opacity:.45}}
-@media (prefers-reduced-motion:reduce){.tk-lights .b{animation:none}}
+.tk-lights .wire{fill:none;stroke:#1f3326;stroke-width:1.6;stroke-linejoin:round}
+.tk-lights .cap{fill:#2c4a35;stroke:#14231a;stroke-width:.8}
+.tk-lights .glass{stroke:#1d1d1d;stroke-width:1.1}
+.tk-lights .shine{fill:#fff;opacity:.55}
+.tk-lights .bulb{animation:tkTw 2.8s ease-in-out infinite;animation-play-state:running}
+.tk-lights .bulb:nth-child(4n+2){animation-delay:-.7s}.tk-lights .bulb:nth-child(4n+3){animation-delay:-1.4s}.tk-lights .bulb:nth-child(4n){animation-delay:-2.1s}
+@keyframes tkTw{0%,100%{opacity:1}50%{opacity:.7}}
+@media (prefers-reduced-motion:reduce){.tk-lights .bulb{animation:none}}
 .cc-qs-badge{z-index:2;position:absolute;top:0;right:22px;transform:translateY(-55%);background:#56658e;color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:5px 14px;white-space:nowrap}
 .cc-qs-top{display:flex;align-items:center;gap:14px}
 .cc-qs-dot{flex:0 0 24px;width:24px;height:24px;border-radius:50%;border:2px solid #cdd3e6;background:#fff;box-sizing:border-box}
@@ -72,7 +73,7 @@
 .cc-qs-opt--sm .cc-qs-title,.cc-qs-opt--sm .cc-qs-price b{font-size:14.5px}.cc-qs-opt--sm .cc-qs-sub{font-size:12.5px}
 }
 </style>
-<fieldset class="cc-qs" id="cc-qs" data-variant="{{ cc_v.id }}">
+<fieldset class="cc-qs" id="cc-qs" data-variant="{{ cc_v.id }}"{% if tk_xmas_on %} data-xmas="1"{% endif %}>
   <legend>Choose how many Thermaknees</legend>
 
   <label class="cc-qs-opt" data-qty="1">
@@ -88,7 +89,6 @@
   </label>
 
   <label class="cc-qs-opt" data-qty="2">
-    {%- if tk_xmas_on -%}<span class="tk-lights" aria-hidden="true"></span>{%- endif -%}
     <input type="radio" name="cc-qs-qty" value="2" checked>
     {%- if tk_half > 0 -%}<span class="cc-qs-badge">Best value</span>{%- endif -%}
     <div class="cc-qs-top">
@@ -133,20 +133,57 @@
     window.ccQty=q;
     document.dispatchEvent(new CustomEvent('cc:qty',{detail:{qty:q}}));
   }
-  // Christmas lights: a rounded-rectangle wire with bulbs, sized to the card.
-  function lights(){
-    box.querySelectorAll('.tk-lights').forEach(function(el){
-      var w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
-      var r=20,gap=22,p=2*(w+h)-8*r+2*Math.PI*r,n=Math.max(8,Math.round(p/gap/4)*4),step=p/n;
-      var rect='<rect x="0" y="0" width="'+w+'" height="'+h+'" rx="'+r+'" ry="'+r+'"';
-      var s='<svg viewBox="0 0 '+w+' '+h+'">'+rect+' class="w"/>';
-      for(var i=1;i<=4;i++)s+=rect+' class="b b'+i+'" stroke-dasharray="0 '+(step*4)+'" stroke-dashoffset="'+(-step*(i-1))+'"/>';
-      el.innerHTML=s+'</svg>';
-    });
+  // Christmas lights (only while data-xmas is set): nothing on first load; once the shopper picks an
+  // option, a string of bulbs is drawn around the selected card and follows every new pick.
+  var COLORS=['#e63b2e','#f7c531','#2fa84f','#2b7fd4','#26b3a6'];
+  var lightsOn=false,lightsEl=null;
+  function perim(w,h,r){
+    // points along a rounded rectangle: returns function(t in [0,P)) -> [x,y,nx,ny]
+    var sw=w-2*r,sh=h-2*r,q=Math.PI*r/2,segs=[sw,q,sh,q,sw,q,sh,q],P=0;segs.forEach(function(v){P+=v});
+    function at(t){
+      t=((t%P)+P)%P;var i=0;while(t>segs[i]){t-=segs[i];i++}
+      var a;switch(i){
+        case 0:return[r+t,0,0,-1];
+        case 1:a=-Math.PI/2+t/r;return[w-r+r*Math.cos(a),r+r*Math.sin(a),Math.cos(a),Math.sin(a)];
+        case 2:return[w,r+t,1,0];
+        case 3:a=t/r;return[w-r+r*Math.cos(a),h-r+r*Math.sin(a),Math.cos(a),Math.sin(a)];
+        case 4:return[w-r-t,h,0,1];
+        case 5:a=Math.PI/2+t/r;return[r+r*Math.cos(a),h-r+r*Math.sin(a),Math.cos(a),Math.sin(a)];
+        case 6:return[0,h-r-t,-1,0];
+        default:a=Math.PI+t/r;return[r+r*Math.cos(a),r+r*Math.sin(a),Math.cos(a),Math.sin(a)];
+      }
+    }
+    return{P:P,at:at};
   }
-  lights();
-  if(window.ResizeObserver){var ro=new ResizeObserver(lights);box.querySelectorAll('.tk-lights').forEach(function(el){ro.observe(el)})}
-  else window.addEventListener('resize',lights);
+  function bulb(x,y,ang,c){
+    return '<g class="bulb" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+ang.toFixed(1)+')">'+
+      '<path class="glass" fill="'+c+'" d="M-3.4 4.2C-6 8.6-5.4 13.6 0 17.6 5.4 13.6 6 8.6 3.4 4.2Z" style="filter:drop-shadow(0 0 2.5px '+c+')"/>'+
+      '<ellipse class="shine" cx="-1.6" cy="9" rx="1" ry="2.4"/>'+
+      '<rect class="cap" x="-2.6" y="-.2" width="5.2" height="4.8" rx="1"/></g>';
+  }
+  function drawLights(){
+    if(!lightsEl)return;
+    var w=lightsEl.offsetWidth,h=lightsEl.offsetHeight;if(!w||!h)return;
+    var r=Math.min(20,h/2-1),g=perim(w,h,r),n=Math.max(8,Math.round(g.P/30)),step=g.P/n,wire='',bulbs='';
+    for(var i=0;i<n;i++){
+      var p=g.at(i*step),pm=g.at(i*step+step/2),p2=g.at((i+1)*step),sag=5;
+      if(i===0)wire+='M'+p[0].toFixed(1)+' '+p[1].toFixed(1);
+      // each loop of wire droops outward a little between two bulbs
+      wire+='Q'+(pm[0]+pm[2]*sag*2).toFixed(1)+' '+(pm[1]+pm[3]*sag*2).toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
+      var ang=Math.atan2(p[3],p[2])*180/Math.PI-90+((i%3)-1)*18;
+      bulbs+=bulb(p[0],p[1],ang,COLORS[i%COLORS.length]);
+    }
+    lightsEl.innerHTML='<svg viewBox="0 0 '+w+' '+h+'"><path class="wire" d="'+wire+'"/>'+bulbs+'</svg>';
+  }
+  function placeLights(){
+    if(!box.dataset.xmas||!lightsOn)return;
+    var on=box.querySelector('.cc-qs-opt.is-on');if(!on)return;
+    if(!lightsEl){lightsEl=document.createElement('span');lightsEl.className='tk-lights';lightsEl.setAttribute('aria-hidden','true');
+      if(window.ResizeObserver)new ResizeObserver(drawLights).observe(lightsEl);else window.addEventListener('resize',drawLights)}
+    box.querySelectorAll('.cc-qs-opt.has-lights').forEach(function(o){o.classList.remove('has-lights')});
+    on.classList.add('has-lights');on.insertBefore(lightsEl,on.firstChild);drawLights();
+  }
+  box.addEventListener('change',function(){lightsOn=true;setTimeout(placeLights,0)});
   box.addEventListener('change',sync);
   sync();
   document.addEventListener('DOMContentLoaded',sync);
