@@ -36,9 +36,9 @@
 .cc-qs-opt input:focus-visible ~ .cc-qs-top .cc-qs-dot{outline:2px solid #1f2433;outline-offset:2px}
 /* Christmas lights: drawn around the option the shopper clicks (none on first load) */
 .cc-qs-opt.has-lights{z-index:3}
-.tk-lights{position:absolute;inset:-5px;pointer-events:none;z-index:1}
+.tk-lights{position:absolute;inset:-4px;pointer-events:none;z-index:1}
 .tk-lights svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.tk-lights .wire{fill:none;stroke:#1f3326;stroke-width:1.6;stroke-linejoin:round}
+.tk-lights .wire{fill:none;stroke:#1f3326;stroke-width:1.2;stroke-linejoin:round}
 .tk-lights .cap{fill:#2c4a35;stroke:#14231a;stroke-width:.8}
 .tk-lights .glass{stroke:#1d1d1d;stroke-width:1.1}
 .tk-lights .shine{fill:#fff;opacity:.55}
@@ -156,7 +156,7 @@
     return{P:P,at:at};
   }
   function bulb(x,y,ang,c){
-    return '<g class="bulb" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+ang.toFixed(1)+')">'+
+    return '<g class="bulb" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+ang.toFixed(1)+') scale(.7)">'+
       '<path class="glass" fill="'+c+'" d="M-3.4 4.2C-6 8.6-5.4 13.6 0 17.6 5.4 13.6 6 8.6 3.4 4.2Z" style="filter:drop-shadow(0 0 2.5px '+c+')"/>'+
       '<ellipse class="shine" cx="-1.6" cy="9" rx="1" ry="2.4"/>'+
       '<rect class="cap" x="-2.6" y="-.2" width="5.2" height="4.8" rx="1"/></g>';
@@ -164,9 +164,9 @@
   function drawLights(){
     if(!lightsEl)return;
     var w=lightsEl.offsetWidth,h=lightsEl.offsetHeight;if(!w||!h)return;
-    var r=Math.min(20,h/2-1),g=perim(w,h,r),n=Math.max(8,Math.round(g.P/30)),step=g.P/n,wire='',bulbs='';
+    var r=Math.min(20,h/2-1),g=perim(w,h,r),n=Math.max(10,Math.round(g.P/22)),step=g.P/n,wire='',bulbs='';
     for(var i=0;i<n;i++){
-      var p=g.at(i*step),pm=g.at(i*step+step/2),p2=g.at((i+1)*step),sag=5;
+      var p=g.at(i*step),pm=g.at(i*step+step/2),p2=g.at((i+1)*step),sag=3.5;
       if(i===0)wire+='M'+p[0].toFixed(1)+' '+p[1].toFixed(1);
       // each loop of wire droops outward a little between two bulbs
       wire+='Q'+(pm[0]+pm[2]*sag*2).toFixed(1)+' '+(pm[1]+pm[3]*sag*2).toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
