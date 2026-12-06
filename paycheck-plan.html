@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paycheck Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: single scrolling column of cards, phone-first, max 880px.
+   Ledger feel: Archivo headings, Plex Sans body, Plex Mono for every figure. */
+:root {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f0f2f6;
+  --border: #dde1e8;
+  --border-strong: #c3c9d4;
+  --text: #16181d;
+  --text-dim: #5e6472;
+  --accent: #257de0;
+  --accent-soft: #e8f1fc;
+  --good: #0aac23;
+  --warning: #fbb315;
+  --critical: #dc3c3d;
+  --locked: #6a4ce2;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121317;
+    --surface: #191b1f;
+    --surface-2: #22252b;
+    --border: #32363f;
+    --border-strong: #454b57;
+    --text: #eceef2;
+    --text-dim: #9aa1af;
+    --accent: #338ced;
+    --accent-soft: #1b2b3f;
+    --good: #0aac23;
+    --warning: #fbb315;
+    --critical: #dc3c3d;
+    --locked: #9887ef;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121317;
+  --surface: #191b1f;
+  --surface-2: #22252b;
+  --border: #32363f;
+  --border-strong: #454b57;
+  --text: #eceef2;
+  --text-dim: #9aa1af;
+  --accent: #338ced;
+  --accent-soft: #1b2b3f;
+  --good: #0aac23;
+  --warning: #fbb315;
+  --critical: #dc3c3d;
+  --locked: #9887ef;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 18px 16px 64px; }
+
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: 21px; font-weight: 700; }
+h2 { font-size: 15px; font-weight: 600; }
+h3 { font-size: 13px; font-weight: 600; }
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* ---- header ---- */
+header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+}
+.sub { color: var(--text-dim); font-size: 13px; margin-top: 2px; }
+.hdr-right { display: flex; gap: 8px; align-items: center; }
+
+/* ---- cards ---- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.card > h2 { margin-bottom: 4px; }
+.card-note { color: var(--text-dim); font-size: 12.5px; margin: 0 0 12px; }
+
+/* ---- hero tiles ---- */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+@media (max-width: 620px) { .tiles { grid-template-columns: 1fr; } }
+.tile {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 14px 15px; position: relative; overflow: hidden;
+}
+.tile::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--accent);
+}
+.tile.is-good::before { background: var(--good); }
+.tile.is-warn::before { background: var(--warning); }
+.tile.is-crit::before { background: var(--critical); }
+.tile-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-dim); font-weight: 600; }
+.tile-value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 27px; font-weight: 600; line-height: 1.15; margin-top: 5px; }
+.tile-meta { font-size: 12.5px; color: var(--text-dim); margin-top: 3px; }
+
+/* ---- meters ---- */
+.meter { height: 7px; background: var(--surface-2); border-radius: 4px; overflow: hidden; margin-top: 8px; }
+.meter > span { display: block; height: 100%; background: var(--accent); border-radius: 4px; transition: width .25s ease; }
+.meter.full > span { background: var(--good); }
+
+/* ---- bucket rows ---- */
+.bucket { padding: 11px 0; border-bottom: 1px solid var(--border); }
+.bucket:last-child { border-bottom: 0; padding-bottom: 0; }
+.bucket:first-child { padding-top: 0; }
+.bucket-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.bucket-name { font-weight: 600; font-size: 14px; }
+.bucket-amt { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 600; }
+.bucket-desc { color: var(--text-dim); font-size: 12.5px; margin-top: 1px; }
+
+/* ---- forms ---- */
+label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-dim); margin-bottom: 4px; }
+input[type="number"], input[type="text"], input[type="date"], select, textarea {
+  width: 100%; padding: 9px 11px; font-family: var(--font-body); font-size: 15px;
+  color: var(--text); background: var(--surface-2);
+  border: 1px solid var(--border-strong); border-radius: 8px;
+}
+input[type="number"] { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.row > div { flex: 1 1 140px; min-width: 0; }
+.row-actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+button {
+  font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  padding: 9px 15px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text);
+}
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover { filter: brightness(1.08); }
+button.ghost { background: transparent; border-color: transparent; color: var(--text-dim); padding: 6px 9px; }
+button.ghost:hover { color: var(--accent); border-color: var(--border); }
+button.tiny { font-size: 12.5px; padding: 5px 10px; }
+
+.seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; background: var(--surface-2); font-size: 13px; padding: 8px 13px; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+/* ---- banner ---- */
+.banner {
+  border-radius: var(--r); padding: 13px 15px; margin-bottom: 14px;
+  border: 1px solid var(--accent); background: var(--accent-soft);
+  display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;
+}
+.banner.payday { border-color: var(--good); background: color-mix(in srgb, var(--good) 11%, var(--surface)); }
+.banner-title { font-family: var(--font-display); font-weight: 600; font-size: 14.5px; }
+.banner-body { font-size: 13px; color: var(--text-dim); margin-top: 2px; }
+
+/* ---- split preview ---- */
+.split { margin-top: 13px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.split-row { display: flex; justify-content: space-between; padding: 7px 12px; font-size: 13.5px; border-bottom: 1px solid var(--border); }
+.split-row:last-child { border-bottom: 0; }
+.split-row.total { background: var(--surface-2); font-weight: 600; }
+.split-row .num { font-weight: 500; }
+.chip { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 7px; vertical-align: 1px; }
+
+/* ---- table ---- */
+.tbl-wrap { overflow-x: auto; margin-top: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { padding: 7px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--border); }
+th:first-child, td:first-child { text-align: left; }
+th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); font-weight: 600; }
+td.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+tr.hit td { background: color-mix(in srgb, var(--good) 13%, var(--surface)); font-weight: 600; }
+
+/* ---- chart ---- */
+.chart-box { position: relative; margin-top: 12px; }
+svg.chart { display: block; width: 100%; height: auto; }
+.tip {
+  position: absolute; pointer-events: none; opacity: 0; transition: opacity .12s;
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: 7px;
+  padding: 7px 10px; font-size: 12.5px; box-shadow: 0 4px 14px rgba(0,0,0,.14); white-space: nowrap; z-index: 5;
+}
+.tip.on { opacity: 1; }
+.tip-d { color: var(--text-dim); font-size: 11.5px; }
+.tip-v { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* ---- locked budget ---- */
+.locked-head { display: flex; align-items: center; gap: 8px; }
+.lock-pill {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--locked); border: 1px solid var(--locked); border-radius: 20px; padding: 2px 8px;
+}
+.rules { list-style: none; margin: 10px 0 0; padding: 0; }
+.rules li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: 13.5px; }
+.rules li:last-child { border-bottom: 0; }
+.rules .num { font-weight: 600; }
+
+/* ---- log ---- */
+.log { list-style: none; margin: 0; padding: 0; }
+.log li { display: flex; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+.log li:last-child { border-bottom: 0; }
+.log .when { font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); flex: 0 0 56px; }
+.log .what { flex: 1 1 auto; min-width: 0; }
+.log .amt { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 600; flex: 0 0 auto; }
+.log .amt.in { color: var(--good); }
+.log .amt.out { color: var(--critical); }
+.empty { color: var(--text-dim); font-size: 13px; font-style: italic; }
+
+/* ---- modal ---- */
+.scrim {
+  position: fixed; inset: 0; background: rgba(8,10,14,.55); display: none;
+  align-items: center; justify-content: center; padding: 16px; z-index: 50;
+}
+.scrim.on { display: flex; }
+.modal { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; padding: 18px; width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; }
+.modal h3 { font-size: 16px; margin-bottom: 6px; }
+.modal p { font-size: 13px; color: var(--text-dim); margin: 0 0 14px; }
+.field { margin-bottom: 12px; }
+.err { color: var(--critical); font-size: 12.5px; margin-top: 6px; min-height: 1em; }
+
+.sync { font-size: 11.5px; color: var(--text-dim); display: flex; align-items: center; gap: 5px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-dim); flex: 0 0 auto; }
+.dot.ok { background: var(--good); }
+.dot.local { background: var(--warning); }
+
+footer { color: var(--text-dim); font-size: 12px; text-align: center; margin-top: 22px; line-height: 1.6; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <h1>Paycheck Plan</h1>
+      <div class="sub" id="hdrSub">Biweekly, server pay &middot; $2.13 + tips</div>
+    </div>
+    <div class="hdr-right">
+      <div class="sync"><span class="dot" id="syncDot"></span><span id="syncTxt">starting</span></div>
+      <button class="ghost tiny" id="themeBtn" title="Switch theme">Theme</button>
+    </div>
+  </header>
+
+  <div id="banners"></div>
+
+  <div class="tiles">
+    <div class="tile" id="tileSafe">
+      <div class="tile-label">Safe to spend</div>
+      <div class="tile-value" id="safeVal">$0</div>
+      <div class="tile-meta" id="safeMeta">&nbsp;</div>
+    </div>
+    <div class="tile" id="tileCar">
+      <div class="tile-label">Car down payment</div>
+      <div class="tile-value" id="carVal">$0</div>
+      <div class="tile-meta" id="carMeta">&nbsp;</div>
+      <div class="meter" id="carMeter"><span style="width:0"></span></div>
+    </div>
+    <div class="tile" id="tileAds">
+      <div class="tile-label">Ads available</div>
+      <div class="tile-value" id="adsVal">$0</div>
+      <div class="tile-meta" id="adsMeta">&nbsp;</div>
+    </div>
+  </div>
+
+  <!-- PAYDAY -->
+  <section class="card">
+    <h2>Log a paycheck</h2>
+    <p class="card-note">Enter what hit your account. The split below is computed from the locked rules &mdash; you do not choose it.</p>
+    <div class="seg" role="group" aria-label="Entry mode">
+      <button id="modeCheck" aria-pressed="true">Check amount</button>
+      <button id="modeBal" aria-pressed="false">Checking balance</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div>
+        <label for="payAmt" id="payAmtLabel">Check amount</label>
+        <input type="number" id="payAmt" inputmode="decimal" step="0.01" min="0" placeholder="1000">
+      </div>
+      <div>
+        <label for="payDate">Date</label>
+        <input type="date" id="payDate">
+      </div>
+    </div>
+    <div id="balHint" class="card-note" style="display:none;margin:8px 0 0">
+      Using your balance catches tips or side income that landed without you noticing. Current tracked checking is <span class="num" id="balNow">$0</span>; anything above it is treated as new income.
+    </div>
+    <div id="splitPreview"></div>
+    <div class="row-actions">
+      <button class="primary" id="applyPay">Apply split</button>
+      <button class="ghost" id="clearPay">Clear</button>
+    </div>
+  </section>
+
+  <!-- SPEND -->
+  <section class="card">
+    <h2>Log something you bought</h2>
+    <p class="card-note">Comes straight out of the bucket you pick. Overspending a bucket pulls from the car fund, and you will see it do that.</p>
+    <div class="row">
+      <div>
+        <label for="spAmt">Amount</label>
+        <input type="number" id="spAmt" inputmode="decimal" step="0.01" min="0" placeholder="24.50">
+      </div>
+      <div>
+        <label for="spBucket">Out of</label>
+        <select id="spBucket">
+          <option value="fun">Fun / DoorDash / snacks</option>
+          <option value="ads">Shopify ads</option>
+          <option value="gifts">Christmas gifts</option>
+          <option value="buffer">Emergency buffer</option>
+          <option value="bills">Bills reserve (Shopify, bills)</option>
+          <option value="car">Car fund</option>
+        </select>
+      </div>
+      <div>
+        <label for="spNote">What was it</label>
+        <input type="text" id="spNote" maxlength="60" placeholder="DoorDash">
+      </div>
+    </div>
+    <div class="row-actions">
+      <button class="primary" id="applySpend">Log it</button>
+    </div>
+    <div class="err" id="spendErr"></div>
+  </section>
+
+  <!-- BUCKETS -->
+  <section class="card">
+    <h2>Where your money is</h2>
+    <p class="card-note">Tracked total updates the moment you log anything.</p>
+    <div id="buckets"></div>
+  </section>
+
+  <!-- PROJECTION -->
+  <section class="card">
+    <h2>Car fund to April 1</h2>
+    <p class="card-note" id="projNote">Assumes $1,000 a check and $2,000 for the Jan 1 holiday check. Change a real amount by logging it.</p>
+    <div class="chart-box" id="chartBox">
+      <svg class="chart" id="chart" viewBox="0 0 680 220" role="img" aria-labelledby="chartTitle"></svg>
+      <div class="tip" id="tip"></div>
+    </div>
+    <div class="tbl-wrap">
+      <table id="projTbl">
+        <thead><tr><th>Payday</th><th>Check</th><th>To ads</th><th>To car</th><th>Car fund</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- LOCKED BUDGET -->
+  <section class="card">
+    <div class="locked-head">
+      <h2>The rules</h2>
+      <span class="lock-pill">Locked</span>
+    </div>
+    <p class="card-note">Applied to every check, in this order. Changing one is deliberate and gets written to the log underneath with your reason.</p>
+    <ul class="rules" id="rules"></ul>
+    <div class="row-actions">
+      <button id="changeBudget">Change a rule</button>
+    </div>
+    <div id="budgetLog" style="margin-top:14px"></div>
+  </section>
+
+  <!-- LOG -->
+  <section class="card">
+    <h2>Activity</h2>
+    <p class="card-note">Everything you have logged, newest first.</p>
+    <div id="activity"></div>
+    <div class="row-actions">
+      <button class="tiny" id="copyBackup">Copy backup</button>
+      <button class="tiny ghost" id="undoLast">Undo last entry</button>
+    </div>
+    <div class="err" id="logMsg"></div>
+  </section>
+
+  <footer>
+    Down payment target $4,000 by April 1, 2027 &middot; buffer $1,000 &middot; paydays every other Friday from Dec 4, 2026.<br>
+    Projections are arithmetic on the numbers you enter, not advice. Tip income varies; a bad check changes everything downstream.
+  </footer>
+</div>
+
+<!-- modal -->
+<div class="scrim" id="scrim">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <h3 id="mTitle">Change a rule</h3>
+    <p>This is the budget. It is meant to be hard to move. Say why, and it gets recorded.</p>
+    <div class="field">
+      <label for="mField">Rule</label>
+      <select id="mField"></select>
+    </div>
+    <div class="field">
+      <label for="mVal">New value</label>
+      <input type="number" id="mVal" step="0.01" min="0">
+    </div>
+    <div class="field">
+      <label for="mReason">Reason (required)</label>
+      <textarea id="mReason" rows="2" maxlength="120" placeholder="Rent went up / ads are returning / gifts came in under"></textarea>
+    </div>
+    <div class="err" id="mErr"></div>
+    <div class="row-actions">
+      <button class="primary" id="mSave">Save change</button>
+      <button class="ghost" id="mCancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ============================== constants ============================== */
+var ANCHOR = "2026-12-04";       // a real payday (Friday), verified
+var INTERVAL = 14;
+var GIFT_CUTOFF = "2026-12-25";
+var CAR_DEADLINE = "2027-04-01";
+var HOLIDAY_CHECK = { "2027-01-01": 2000 };   // holiday tips
+var EXPECTED_CHECK = 1000;
+
+var BUCKET_META = {
+  bills:  { name: "Bills reserve",    color: "var(--text-dim)", desc: "Shopify $50 + bills $50 each month, held back" },
+  gifts:  { name: "Christmas gifts",  color: "var(--locked)",   desc: "Girlfriend's gifts, $700 budget" },
+  buffer: { name: "Emergency buffer", color: "var(--warning)",  desc: "Covers a bad two weeks of tips" },
+  car:    { name: "Car fund",         color: "var(--good)",     desc: "Down payment, $4,000 target" },
+  ads:    { name: "Shopify ads",      color: "var(--accent)",   desc: "Spend it or bank it, your call" },
+  fun:    { name: "Fun money",        color: "var(--critical)", desc: "DoorDash, snacks, anything for you" }
+};
+
+var RULE_DEFS = [
+  { key: "fixedPerCheck", label: "Fixed costs held back per check", hint: "Shopify $50 + bills $50, split over two checks", money: true },
+  { key: "funPerCheck",   label: "Fun money per check",             hint: "Has to last 14 days", money: true },
+  { key: "giftTarget",    label: "Christmas gift budget",           hint: "Stops funding after Dec 25", money: true },
+  { key: "bufferTarget",  label: "Emergency buffer target",         hint: "Fills before ads and car get the rest", money: true },
+  { key: "bufferPerCheck",label: "Max into buffer per check",       hint: "Keeps the buffer from eating a whole check", money: true },
+  { key: "carTarget",     label: "Car down payment target",         hint: "Roughly 25% on a $15-16k car", money: true },
+  { key: "adsSplit",      label: "Share of leftovers to ads",       hint: "The rest goes to the car fund", money: false }
+];
+
+var DEFAULT_BUDGET = {
+  fixedPerCheck: 50, funPerCheck: 100, giftTarget: 700,
+  bufferTarget: 1000, bufferPerCheck: 150, carTarget: 4000, adsSplit: 0.65
+};
+
+/* Opening position, Dec 6 2026: the Dec 4 check is already in hand.
+   $590 checking + $350 gift savings + $2,000 car savings = $2,940.
+   The $590 is run through the rules once: $50 fixed, $350 completes the
+   $700 gift budget, $100 fun, $90 buffer. Dec 4 is pre-acknowledged so
+   the payday checkpoint does not ask for a check already accounted for. */
+var DEFAULT_STATE = {
+  v: 1, updatedAt: 0,
+  checking: 590,
+  buckets: { bills: 50, gifts: 700, buffer: 90, car: 2000, ads: 0, fun: 100 },
+  budget: Object.assign({}, DEFAULT_BUDGET),
+  checks: [], spends: [], budgetLog: [], acks: ["2026-12-04"]
+};
+
+/* ============================== helpers ============================== */
+function r2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
+function money(n, dp) {
+  var v = Number(n) || 0;
+  var d = dp === undefined ? (Math.abs(v % 1) > 0.004 ? 2 : 0) : dp;
+  return "$" + v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+function iso(d) {
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function parseISO(s) { var p = String(s).split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function addDays(s, n) { var d = parseISO(s); d.setDate(d.getDate() + n); return iso(d); }
+function daysBetween(a, b) { return Math.round((parseISO(b) - parseISO(a)) / 86400000); }
+function fmtShort(s) { var d = parseISO(s); return d.toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+function todayISO() { return iso(new Date()); }
+
+function nextPaydayOnOrAfter(s) {
+  var n = daysBetween(ANCHOR, s);
+  if (n <= 0) return ANCHOR;
+  var k = Math.ceil(n / INTERVAL);
+  return addDays(ANCHOR, k * INTERVAL);
+}
+function isPayday(s) {
+  var n = daysBetween(ANCHOR, s);
+  return n >= 0 && n % INTERVAL === 0;
+}
+function expectedCheck(dateISO) {
+  return HOLIDAY_CHECK[dateISO] !== undefined ? HOLIDAY_CHECK[dateISO] : EXPECTED_CHECK;
+}
+/* most recent Friday on or before a date */
+function fridayOnOrBefore(s) {
+  var d = parseISO(s);
+  var back = (d.getDay() - 5 + 7) % 7;
+  return addDays(s, -back);
+}
+
+/* ======================== the allocation engine ========================
+   Pure. Same order every check. This IS the budget.                      */
+function allocate(amount, buckets, budget, dateISO) {
+  var rem = r2(amount);
+  var a = { fixed: 0, gifts: 0, fun: 0, buffer: 0, car: 0, ads: 0 };
+  if (rem <= 0) return a;
+
+  a.fixed = r2(Math.min(rem, budget.fixedPerCheck)); rem = r2(rem - a.fixed);
+
+  if (dateISO <= GIFT_CUTOFF && buckets.gifts < budget.giftTarget) {
+    a.gifts = r2(Math.min(rem, budget.giftTarget - buckets.gifts)); rem = r2(rem - a.gifts);
+  }
+
+  a.fun = r2(Math.min(rem, budget.funPerCheck)); rem = r2(rem - a.fun);
+
+  if (buckets.buffer < budget.bufferTarget) {
+    a.buffer = r2(Math.min(rem, budget.bufferPerCheck, budget.bufferTarget - buckets.buffer));
+    rem = r2(rem - a.buffer);
+  }
+
+  var carNeed = r2(Math.max(0, budget.carTarget - buckets.car));
+  if (carNeed <= 0) { a.ads = rem; }
+  else {
+    a.car = r2(Math.min(carNeed, rem * (1 - budget.adsSplit)));
+    a.ads = r2(rem - a.car);
+  }
+  return a;
+}
+
+function project(buckets, budget, fromISO, horizonISO) {
+  var b = { bills: buckets.bills || 0, gifts: buckets.gifts, buffer: buckets.buffer, car: buckets.car, ads: buckets.ads, fun: buckets.fun };
+  var rows = [], d = nextPaydayOnOrAfter(fromISO), guard = 0, hit = null;
+  while (d <= horizonISO && guard++ < 60) {
+    var amt = expectedCheck(d);
+    var a = allocate(amt, b, budget, d);
+    b.bills = r2(b.bills + a.fixed);
+    b.gifts = r2(b.gifts + a.gifts); b.buffer = r2(b.buffer + a.buffer);
+    b.car = r2(b.car + a.car); b.ads = r2(b.ads + a.ads); b.fun = r2(b.fun + a.fun);
+    if (hit === null && b.car >= budget.carTarget) hit = d;
+    rows.push({ date: d, amount: amt, ads: a.ads, car: a.car, carTotal: b.car, hit: hit === d });
+    d = addDays(d, INTERVAL);
+  }
+  return { rows: rows, hitDate: hit, end: b };
+}
+
+/* ============================== state ============================== */
+var S = JSON.parse(JSON.stringify(DEFAULT_STATE));
+var LS_KEY = "paycheck-plan-v1";
+var dbDoc = null, myId = null, suppress = false;
+
+function loadLocal() {
+  try {
+    var raw = localStorage.getItem(LS_KEY);
+    if (!raw) return null;
+    var o = JSON.parse(raw);
+    return (o && o.v === 1) ? o : null;
+  } catch (e) { return null; }
+}
+function saveLocal() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {}
+}
+function merge(o) {
+  S.checking = Number(o.checking) || 0;
+  S.buckets = Object.assign({ bills: 0, gifts: 0, buffer: 0, car: 0, ads: 0, fun: 0 }, o.buckets || {});
+  S.budget = Object.assign({}, DEFAULT_BUDGET, o.budget || {});
+  S.checks = Array.isArray(o.checks) ? o.checks : [];
+  S.spends = Array.isArray(o.spends) ? o.spends : [];
+  S.budgetLog = Array.isArray(o.budgetLog) ? o.budgetLog : [];
+  S.acks = Array.isArray(o.acks) ? o.acks : [];
+  S.updatedAt = Number(o.updatedAt) || 0;
+}
+function commit() {
+  S.updatedAt = Date.now();
+  saveLocal();
+  if (dbDoc) {
+    try { dbDoc.set(JSON.parse(JSON.stringify(S))); } catch (e) {}
+  }
+  render();
+}
+
+/* ---- sync badge ---- */
+function setSync(kind, text) {
+  var dot = document.getElementById("syncDot");
+  dot.className = "dot" + (kind ? " " + kind : "");
+  document.getElementById("syncTxt").textContent = text;
+}
+
+/* ============================== rendering ============================== */
+function render() { tiles(); banners(); bucketList(); splitPreview(); projection(); rulesList(); bLog(); activity(); }
+
+function tiles() {
+  var today = todayISO();
+  var np = nextPaydayOnOrAfter(today);
+  var dleft = Math.max(0, daysBetween(today, np));
+  document.getElementById("hdrSub").textContent =
+    "Next payday " + fmtShort(np) + (dleft === 0 ? " — today" : " — " + dleft + (dleft === 1 ? " day" : " days"));
+
+  // safe to spend
+  var fun = S.buckets.fun;
+  var t = document.getElementById("tileSafe");
+  document.getElementById("safeVal").textContent = money(fun);
+  var perDay = dleft > 0 ? fun / dleft : fun;
+  document.getElementById("safeMeta").textContent = fun <= 0
+    ? "Nothing left until " + fmtShort(np)
+    : money(perDay, 2) + "/day to reach " + fmtShort(np);
+  t.className = "tile " + (fun <= 0 ? "is-crit" : (dleft > 0 && perDay < 4 ? "is-warn" : "is-good"));
+
+  // car
+  var car = S.buckets.car, tgt = S.budget.carTarget;
+  document.getElementById("carVal").textContent = money(car);
+  var pct = tgt > 0 ? Math.min(100, (car / tgt) * 100) : 100;
+  var m = document.getElementById("carMeter");
+  m.className = "meter" + (car >= tgt ? " full" : "");
+  m.firstElementChild.style.width = pct.toFixed(1) + "%";
+  document.getElementById("carMeta").textContent = car >= tgt
+    ? "Target met — " + money(car - tgt) + " over"
+    : money(tgt - car) + " to go of " + money(tgt);
+  document.getElementById("tileCar").className = "tile " + (car >= tgt ? "is-good" : "");
+
+  // ads
+  document.getElementById("adsVal").textContent = money(S.buckets.ads);
+  var spentAds = S.spends.reduce(function (s, x) { return x.bucket === "ads" ? s + x.amount : s; }, 0);
+  document.getElementById("adsMeta").textContent = spentAds > 0
+    ? money(spentAds) + " spent so far" : "Nothing spent yet";
+}
+
+function banners() {
+  var host = document.getElementById("banners");
+  host.innerHTML = "";
+  var today = todayISO();
+  var fri = fridayOnOrBefore(today);
+  if (S.acks.indexOf(fri) !== -1) return;
+
+  var pay = isPayday(fri);
+  var logged = S.checks.some(function (c) { return c.date === fri; });
+  if (pay && logged) return;
+
+  var div = document.createElement("div");
+  div.className = "banner" + (pay ? " payday" : "");
+  var left = document.createElement("div");
+  var h = document.createElement("div");
+  h.className = "banner-title";
+  h.textContent = pay ? "Payday checkpoint — " + fmtShort(fri) : "Friday checkpoint — " + fmtShort(fri);
+  var b = document.createElement("div");
+  b.className = "banner-body";
+  if (pay) {
+    b.textContent = "Log the check above before you spend anything. The split moves money the moment you apply it.";
+  } else {
+    var wk = weekSpend(fri);
+    b.textContent = wk.total > 0
+      ? "You spent " + money(wk.total) + " since " + fmtShort(addDays(fri, -6)) + ". Fun money left: " + money(S.buckets.fun) + "."
+      : "Nothing logged this week. Fun money left: " + money(S.buckets.fun) + ".";
+  }
+  left.appendChild(h); left.appendChild(b);
+  var btn = document.createElement("button");
+  btn.className = "tiny";
+  btn.textContent = pay ? "Not paid yet" : "Reviewed";
+  btn.onclick = function () { S.acks.push(fri); commit(); };
+  div.appendChild(left); div.appendChild(btn);
+  host.appendChild(div);
+}
+
+function weekSpend(fri) {
+  var start = addDays(fri, -6), total = 0, n = 0;
+  S.spends.forEach(function (s) { if (s.date >= start && s.date <= fri) { total += s.amount; n++; } });
+  return { total: r2(total), n: n };
+}
+
+function bucketList() {
+  var host = document.getElementById("buckets");
+  host.innerHTML = "";
+  var order = ["fun", "ads", "car", "buffer", "gifts", "bills"];
+  var targets = { gifts: S.budget.giftTarget, buffer: S.budget.bufferTarget, car: S.budget.carTarget };
+  order.forEach(function (k) {
+    var meta = BUCKET_META[k], v = S.buckets[k], tgt = targets[k];
+    var row = document.createElement("div"); row.className = "bucket";
+    var top = document.createElement("div"); top.className = "bucket-top";
+    var nm = document.createElement("div"); nm.className = "bucket-name";
+    var chip = document.createElement("span"); chip.className = "chip"; chip.style.background = meta.color;
+    nm.appendChild(chip); nm.appendChild(document.createTextNode(meta.name));
+    var amt = document.createElement("div"); amt.className = "bucket-amt num";
+    amt.textContent = money(v);
+    if (v < 0) amt.style.color = "var(--critical)";
+    top.appendChild(nm); top.appendChild(amt);
+    var d = document.createElement("div"); d.className = "bucket-desc";
+    d.textContent = tgt ? meta.desc + " — " + money(v) + " of " + money(tgt) : meta.desc;
+    row.appendChild(top); row.appendChild(d);
+    if (tgt) {
+      var m = document.createElement("div");
+      m.className = "meter" + (v >= tgt ? " full" : "");
+      var sp = document.createElement("span");
+      sp.style.width = Math.max(0, Math.min(100, (v / tgt) * 100)).toFixed(1) + "%";
+      sp.style.background = meta.color;
+      m.appendChild(sp); row.appendChild(m);
+    }
+    host.appendChild(row);
+  });
+  var tot = document.createElement("div"); tot.className = "bucket";
+  var tt = document.createElement("div"); tt.className = "bucket-top";
+  var tn = document.createElement("div"); tn.className = "bucket-name"; tn.textContent = "Tracked total";
+  var ta = document.createElement("div"); ta.className = "bucket-amt num";
+  var sum = 0; Object.keys(S.buckets).forEach(function (k) { sum += S.buckets[k]; });
+  ta.textContent = money(r2(sum));
+  tt.appendChild(tn); tt.appendChild(ta); tot.appendChild(tt);
+  host.appendChild(tot);
+}
+
+var payMode = "check";
+function splitPreview() {
+  var host = document.getElementById("splitPreview");
+  host.innerHTML = "";
+  var raw = parseFloat(document.getElementById("payAmt").value);
+  if (!isFinite(raw) || raw <= 0) return;
+  var dateISO = document.getElementById("payDate").value || todayISO();
+  var amount = payMode === "bal" ? r2(raw - S.checking) : r2(raw);
+  var box = document.createElement("div"); box.className = "split";
+
+  if (amount <= 0) {
+    var warn = document.createElement("div"); warn.className = "split-row";
+    warn.innerHTML = '<span>Balance is not above tracked checking &mdash; nothing new to split</span><span class="num">' + money(amount) + "</span>";
+    box.appendChild(warn); host.appendChild(box); return;
+  }
+
+  var a = allocate(amount, S.buckets, S.budget, dateISO);
+  var lines = [
+    ["Bills reserve (Shopify + bills)", a.fixed, BUCKET_META.bills.color],
+    ["Christmas gifts", a.gifts, BUCKET_META.gifts.color],
+    ["Fun money", a.fun, BUCKET_META.fun.color],
+    ["Emergency buffer", a.buffer, BUCKET_META.buffer.color],
+    ["Shopify ads", a.ads, BUCKET_META.ads.color],
+    ["Car fund", a.car, BUCKET_META.car.color]
+  ];
+  lines.forEach(function (L) {
+    if (L[1] <= 0) return;
+    var row = document.createElement("div"); row.className = "split-row";
+    var l = document.createElement("span");
+    var chip = document.createElement("span"); chip.className = "chip"; chip.style.background = L[2];
+    l.appendChild(chip); l.appendChild(document.createTextNode(L[0]));
+    var v = document.createElement("span"); v.className = "num"; v.textContent = money(L[1], 2);
+    row.appendChild(l); row.appendChild(v); box.appendChild(row);
+  });
+  var tr = document.createElement("div"); tr.className = "split-row total";
+  var tl = document.createElement("span"); tl.textContent = payMode === "bal" ? "New income to split" : "Check total";
+  var tv = document.createElement("span"); tv.className = "num"; tv.textContent = money(amount, 2);
+  tr.appendChild(tl); tr.appendChild(tv); box.appendChild(tr);
+  host.appendChild(box);
+}
+
+/* ---------------------------- projection ---------------------------- */
+function projection() {
+  var today = todayISO();
+  var p = project(S.buckets, S.budget, today, "2027-08-31");
+  var toApril = p.rows.filter(function (r) { return r.date < CAR_DEADLINE; });
+
+  var tb = document.querySelector("#projTbl tbody");
+  tb.innerHTML = "";
+  if (!toApril.length) {
+    var tr = document.createElement("tr");
+    var td = document.createElement("td"); td.colSpan = 5; td.className = "empty";
+    td.textContent = "No paydays left before April 1.";
+    tr.appendChild(td); tb.appendChild(tr);
+  }
+  toApril.forEach(function (r) {
+    var tr = document.createElement("tr");
+    if (r.hit) tr.className = "hit";
+    [fmtShort(r.date), money(r.amount), money(r.ads), money(r.car), money(r.carTotal)].forEach(function (txt, i) {
+      var td = document.createElement("td");
+      if (i > 0) td.className = "num";
+      td.textContent = txt; tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+
+  var note = document.getElementById("projNote");
+  var endCar = toApril.length ? toApril[toApril.length - 1].carTotal : S.buckets.car;
+  var txt = "Assumes " + money(EXPECTED_CHECK) + " a check and " + money(2000) + " for the Jan 1 holiday check. ";
+  if (p.hitDate && p.hitDate < CAR_DEADLINE) {
+    txt += "At this rate the " + money(S.budget.carTarget) + " target is met on " + fmtShort(p.hitDate) + ", and you reach " + money(endCar) + " by April 1.";
+  } else if (p.hitDate) {
+    txt += "April 1 lands you at " + money(endCar) + ". The " + money(S.budget.carTarget) + " target is not met until " + fmtShort(p.hitDate) + ".";
+  } else {
+    txt += "April 1 lands you at " + money(endCar) + ", short of the target, and it is not reached inside the next year at these amounts.";
+  }
+  note.textContent = txt;
+
+  var base = toApril.length ? toApril : p.rows.slice(0, 8);
+  drawChart([{ date: today, amount: null, ads: 0, car: 0, carTotal: S.buckets.car, now: true }].concat(base));
+}
+
+function drawChart(rows) {
+  var svg = document.getElementById("chart");
+  while (svg.firstChild) svg.removeChild(svg.firstChild);
+  var NS = "http://www.w3.org/2000/svg";
+  function el(n, at) { var e = document.createElementNS(NS, n); for (var k in at) e.setAttribute(k, at[k]); return e; }
+  if (!rows.length) return;
+
+  var W = 680, H = 220, L = 54, R = 26, T = 22, B = 34;
+  var iw = W - L - R, ih = H - T - B;
+  var tgt = S.budget.carTarget;
+  var vals = rows.map(function (r) { return r.carTotal; }).concat([tgt, S.buckets.car]);
+  var vmax = Math.max.apply(null, vals) * 1.08;
+  var vmin = 0;
+  var n = rows.length;
+  function x(i) { return L + (n === 1 ? iw / 2 : (i / (n - 1)) * iw); }
+  function y(v) { return T + ih - ((v - vmin) / (vmax - vmin)) * ih; }
+
+  var title = el("title", { id: "chartTitle" });
+  title.textContent = "Projected car fund by payday, against the " + money(tgt) + " target";
+  svg.appendChild(title);
+
+  // grid + y labels
+  var ticks = 4;
+  for (var g = 0; g <= ticks; g++) {
+    var v = vmin + (vmax - vmin) * (g / ticks);
+    svg.appendChild(el("line", { x1: L, x2: L + iw, y1: y(v), y2: y(v), stroke: "var(--border)", "stroke-width": 1 }));
+    var lb = el("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end", fill: "var(--text-dim)", "font-size": 11, "font-family": "var(--font-mono)" });
+    lb.textContent = v >= 1000 ? "$" + (v / 1000).toFixed(1) + "k" : "$" + Math.round(v);
+    svg.appendChild(lb);
+  }
+
+  // target line, labelled inside the plot so nothing clips at the edge
+  svg.appendChild(el("line", { x1: L, x2: L + iw, y1: y(tgt), y2: y(tgt), stroke: "var(--good)", "stroke-width": 2, "stroke-dasharray": "5 4" }));
+  var tl = el("text", { x: L + 6, y: y(tgt) - 7, fill: "var(--good)", "font-size": 11.5, "font-weight": 600, "font-family": "var(--font-mono)" });
+  tl.textContent = money(tgt) + " target";
+  svg.appendChild(tl);
+
+  // area + line
+  var dA = "M " + x(0) + " " + y(rows[0].carTotal);
+  var dL = dA;
+  for (var i = 1; i < n; i++) { dA += " L " + x(i) + " " + y(rows[i].carTotal); dL += " L " + x(i) + " " + y(rows[i].carTotal); }
+  dA += " L " + x(n - 1) + " " + y(vmin) + " L " + x(0) + " " + y(vmin) + " Z";
+  var grad = el("linearGradient", { id: "gfill", x1: 0, y1: 0, x2: 0, y2: 1 });
+  grad.appendChild(el("stop", { offset: "0%", "stop-color": "var(--accent)", "stop-opacity": 0.22 }));
+  grad.appendChild(el("stop", { offset: "100%", "stop-color": "var(--accent)", "stop-opacity": 0.02 }));
+  var defs = el("defs", {}); defs.appendChild(grad); svg.appendChild(defs);
+  svg.appendChild(el("path", { d: dA, fill: "url(#gfill)", stroke: "none" }));
+  svg.appendChild(el("path", { d: dL, fill: "none", stroke: "var(--accent)", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+
+  // markers; endpoint emphasized with a surface ring
+  rows.forEach(function (r, i) {
+    svg.appendChild(el("circle", {
+      cx: x(i), cy: y(r.carTotal), r: i === n - 1 ? 5.5 : 4,
+      fill: r.carTotal >= tgt ? "var(--good)" : "var(--accent)",
+      stroke: "var(--surface)", "stroke-width": 2
+    }));
+  });
+
+  // x labels: first, last, and the hit payday
+  rows.forEach(function (r, i) {
+    var show = i === 0 || i === n - 1 || r.hit;
+    if (!show) return;
+    var tx = el("text", { x: x(i), y: H - 12, "text-anchor": i === 0 ? "start" : (i === n - 1 ? "end" : "middle"), fill: "var(--text-dim)", "font-size": 11, "font-family": "var(--font-mono)" });
+    tx.textContent = r.now ? "Now" : fmtShort(r.date);
+    svg.appendChild(tx);
+  });
+
+  // direct label on the endpoint
+  var last = rows[n - 1];
+  var lt = el("text", { x: x(n - 1), y: y(last.carTotal) - 12, "text-anchor": "end", fill: "var(--text)", "font-size": 12, "font-weight": 600, "font-family": "var(--font-mono)" });
+  lt.textContent = money(last.carTotal);
+  svg.appendChild(lt);
+
+  // hover layer
+  var tip = document.getElementById("tip");
+  var box = document.getElementById("chartBox");
+  var hit = el("rect", { x: L, y: T, width: iw, height: ih, fill: "transparent" });
+  var cross = el("line", { x1: 0, x2: 0, y1: T, y2: T + ih, stroke: "var(--border-strong)", "stroke-width": 1, opacity: 0 });
+  svg.appendChild(cross); svg.appendChild(hit);
+  function move(ev) {
+    var rect = svg.getBoundingClientRect();
+    var px = (ev.clientX - rect.left) * (W / rect.width);
+    var best = 0, bd = Infinity;
+    for (var i = 0; i < n; i++) { var d = Math.abs(px - x(i)); if (d < bd) { bd = d; best = i; } }
+    var r = rows[best];
+    cross.setAttribute("x1", x(best)); cross.setAttribute("x2", x(best)); cross.setAttribute("opacity", 1);
+    tip.innerHTML = "";
+    var d1 = document.createElement("div"); d1.className = "tip-d";
+    d1.textContent = r.now ? fmtShort(r.date) + " — today" : fmtShort(r.date) + " — " + money(r.amount) + " check";
+    var d2 = document.createElement("div"); d2.className = "tip-v"; d2.textContent = money(r.carTotal) + " car fund";
+    tip.appendChild(d1); tip.appendChild(d2);
+    if (!r.now) {
+      var d3 = document.createElement("div"); d3.className = "tip-d";
+      d3.textContent = money(r.ads) + " to ads · " + money(r.car) + " to car";
+      tip.appendChild(d3);
+    }
+    tip.classList.add("on");
+    var sc = rect.width / W;
+    var tw = tip.offsetWidth;
+    var lft = x(best) * sc - tw / 2;
+    tip.style.left = Math.max(2, Math.min(box.clientWidth - tw - 2, lft)) + "px";
+    tip.style.top = Math.max(2, y(r.carTotal) * (rect.height / H) - tip.offsetHeight - 10) + "px";
+  }
+  hit.addEventListener("mousemove", move);
+  hit.addEventListener("touchmove", function (e) { if (e.touches[0]) move(e.touches[0]); });
+  hit.addEventListener("mouseleave", function () { tip.classList.remove("on"); cross.setAttribute("opacity", 0); });
+}
+
+/* ---------------------------- rules + logs ---------------------------- */
+function rulesList() {
+  var ul = document.getElementById("rules");
+  ul.innerHTML = "";
+  RULE_DEFS.forEach(function (d) {
+    var li = document.createElement("li");
+    var l = document.createElement("div");
+    var strong = document.createElement("div"); strong.textContent = d.label; strong.style.fontWeight = "600";
+    var hint = document.createElement("div"); hint.textContent = d.hint;
+    hint.style.cssText = "color:var(--text-dim);font-size:12px";
+    l.appendChild(strong); l.appendChild(hint);
+    var v = document.createElement("div"); v.className = "num";
+    v.textContent = d.money ? money(S.budget[d.key]) : Math.round(S.budget[d.key] * 100) + "%";
+    li.appendChild(l); li.appendChild(v); ul.appendChild(li);
+  });
+}
+
+function bLog() {
+  var host = document.getElementById("budgetLog");
+  host.innerHTML = "";
+  var h = document.createElement("h3"); h.textContent = "Rule changes";
+  host.appendChild(h);
+  if (!S.budgetLog.length) {
+    var p = document.createElement("div"); p.className = "empty";
+    p.textContent = "None. The budget is as set.";
+    p.style.marginTop = "6px"; host.appendChild(p); return;
+  }
+  var ul = document.createElement("ul"); ul.className = "log";
+  S.budgetLog.slice().reverse().forEach(function (c) {
+    var li = document.createElement("li");
+    var w = document.createElement("span"); w.className = "when"; w.textContent = fmtShort(c.date);
+    var what = document.createElement("span"); what.className = "what";
+    var t = document.createElement("div");
+    t.textContent = c.label + ": " + c.from + " → " + c.to;
+    var why = document.createElement("div"); why.textContent = c.reason;
+    why.style.cssText = "color:var(--text-dim);font-size:12px";
+    what.appendChild(t); what.appendChild(why);
+    li.appendChild(w); li.appendChild(what); ul.appendChild(li);
+  });
+  host.appendChild(ul);
+}
+
+function activity() {
+  var host = document.getElementById("activity");
+  host.innerHTML = "";
+  var items = [];
+  S.checks.forEach(function (c, i) { items.push({ date: c.date, seq: c.seq || 0, kind: "in", text: "Paycheck logged", amt: c.amount, idx: i }); });
+  S.spends.forEach(function (s, i) {
+    items.push({ date: s.date, seq: s.seq || 0, kind: "out", text: (s.note || "Purchase") + " — " + BUCKET_META[s.bucket].name, amt: s.amount, idx: i });
+  });
+  if (!items.length) {
+    var p = document.createElement("div"); p.className = "empty";
+    p.textContent = "Nothing logged yet. Your opening balances are the starting point.";
+    host.appendChild(p); return;
+  }
+  items.sort(function (a, b) { return b.seq - a.seq || (a.date < b.date ? 1 : -1); });
+  var ul = document.createElement("ul"); ul.className = "log";
+  items.slice(0, 40).forEach(function (it) {
+    var li = document.createElement("li");
+    var w = document.createElement("span"); w.className = "when"; w.textContent = fmtShort(it.date);
+    var what = document.createElement("span"); what.className = "what"; what.textContent = it.text;
+    var a = document.createElement("span"); a.className = "amt num " + it.kind;
+    a.textContent = (it.kind === "in" ? "+" : "−") + money(it.amt, 2).slice(1);
+    li.appendChild(w); li.appendChild(what); li.appendChild(a); ul.appendChild(li);
+  });
+  host.appendChild(ul);
+}
+
+/* ============================== actions ============================== */
+function setMode(m) {
+  payMode = m;
+  document.getElementById("modeCheck").setAttribute("aria-pressed", String(m === "check"));
+  document.getElementById("modeBal").setAttribute("aria-pressed", String(m === "bal"));
+  document.getElementById("payAmtLabel").textContent = m === "bal" ? "Checking balance right now" : "Check amount";
+  document.getElementById("balHint").style.display = m === "bal" ? "block" : "none";
+  document.getElementById("balNow").textContent = money(S.checking);
+  splitPreview();
+}
+
+document.getElementById("modeCheck").onclick = function () { setMode("check"); };
+document.getElementById("modeBal").onclick = function () { setMode("bal"); };
+document.getElementById("payAmt").addEventListener("input", splitPreview);
+document.getElementById("payDate").addEventListener("change", splitPreview);
+document.getElementById("clearPay").onclick = function () {
+  document.getElementById("payAmt").value = ""; splitPreview();
+};
+
+document.getElementById("applyPay").onclick = function () {
+  var raw = parseFloat(document.getElementById("payAmt").value);
+  if (!isFinite(raw) || raw <= 0) return;
+  var dateISO = document.getElementById("payDate").value || todayISO();
+  var amount = payMode === "bal" ? r2(raw - S.checking) : r2(raw);
+  if (amount <= 0) return;
+  var a = allocate(amount, S.buckets, S.budget, dateISO);
+  S.buckets.bills = r2(S.buckets.bills + a.fixed);
+  S.buckets.gifts = r2(S.buckets.gifts + a.gifts);
+  S.buckets.fun = r2(S.buckets.fun + a.fun);
+  S.buckets.buffer = r2(S.buckets.buffer + a.buffer);
+  S.buckets.ads = r2(S.buckets.ads + a.ads);
+  S.buckets.car = r2(S.buckets.car + a.car);
+  S.checking = r2(S.checking + amount);
+  S.checks.push({ date: dateISO, amount: amount, alloc: a, seq: Date.now() });
+  if (!S.acks.length || S.acks.indexOf(fridayOnOrBefore(dateISO)) === -1) S.acks.push(fridayOnOrBefore(dateISO));
+  document.getElementById("payAmt").value = "";
+  commit();
+};
+
+document.getElementById("applySpend").onclick = function () {
+  var err = document.getElementById("spendErr"); err.textContent = "";
+  var amt = parseFloat(document.getElementById("spAmt").value);
+  if (!isFinite(amt) || amt <= 0) { err.textContent = "Enter an amount."; return; }
+  amt = r2(amt);
+  var bk = document.getElementById("spBucket").value;
+  var note = document.getElementById("spNote").value.trim() || "Purchase";
+  var before = S.buckets[bk];
+  var over = 0;
+  if (amt > before) { over = r2(amt - before); S.buckets[bk] = 0; }
+  else { S.buckets[bk] = r2(before - amt); }
+  if (over > 0 && bk !== "car") {
+    S.buckets.car = r2(S.buckets.car - over);
+    err.textContent = money(over) + " more than " + BUCKET_META[bk].name.toLowerCase() + " had, so it came out of the car fund.";
+  }
+  S.checking = r2(S.checking - amt);
+  S.spends.push({ date: todayISO(), amount: amt, bucket: bk, note: note, over: over, seq: Date.now() });
+  document.getElementById("spAmt").value = ""; document.getElementById("spNote").value = "";
+  commit();
+};
+
+document.getElementById("undoLast").onclick = function () {
+  var msg = document.getElementById("logMsg"); msg.textContent = "";
+  var lastC = S.checks.length ? S.checks[S.checks.length - 1] : null;
+  var lastS = S.spends.length ? S.spends[S.spends.length - 1] : null;
+  if (!lastC && !lastS) { msg.textContent = "Nothing to undo."; return; }
+  var useCheck = !lastS || (lastC && (lastC.seq || 0) >= (lastS.seq || 0));
+  if (useCheck) {
+    var a = lastC.alloc;
+    S.buckets.bills = r2(S.buckets.bills - a.fixed);
+    S.buckets.gifts = r2(S.buckets.gifts - a.gifts);
+    S.buckets.fun = r2(S.buckets.fun - a.fun);
+    S.buckets.buffer = r2(S.buckets.buffer - a.buffer);
+    S.buckets.ads = r2(S.buckets.ads - a.ads);
+    S.buckets.car = r2(S.buckets.car - a.car);
+    S.checking = r2(S.checking - lastC.amount);
+    S.checks.pop();
+    msg.textContent = "Removed the " + money(lastC.amount) + " paycheck from " + fmtShort(lastC.date) + ".";
+  } else {
+    var s = lastS;
+    if (s.over > 0 && s.bucket !== "car") {
+      S.buckets.car = r2(S.buckets.car + s.over);
+      S.buckets[s.bucket] = r2(S.buckets[s.bucket] + (s.amount - s.over));
+    } else {
+      S.buckets[s.bucket] = r2(S.buckets[s.bucket] + s.amount);
+    }
+    S.checking = r2(S.checking + s.amount);
+    S.spends.pop();
+    msg.textContent = "Removed " + money(s.amount) + " — " + s.note + ".";
+  }
+  commit();
+};
+
+document.getElementById("copyBackup").onclick = function () {
+  var msg = document.getElementById("logMsg");
+  var txt = JSON.stringify(S, null, 2);
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function () {
+      msg.textContent = "Backup copied. Paste it somewhere safe.";
+    }, function () { msg.textContent = "Could not copy. Your data is still saved in this browser."; });
+  } else { msg.textContent = "Copying is not available here."; }
+};
+
+/* ---- theme ---- */
+document.getElementById("themeBtn").onclick = function () {
+  var cur = document.documentElement.getAttribute("data-theme");
+  var dark = cur ? cur === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+  try { localStorage.setItem("paycheck-theme", dark ? "light" : "dark"); } catch (e) {}
+};
+
+/* ---- budget change modal ---- */
+var scrim = document.getElementById("scrim");
+function openModal() {
+  var sel = document.getElementById("mField");
+  sel.innerHTML = "";
+  RULE_DEFS.forEach(function (d) {
+    var o = document.createElement("option"); o.value = d.key; o.textContent = d.label; sel.appendChild(o);
+  });
+  syncModalVal();
+  document.getElementById("mReason").value = "";
+  document.getElementById("mErr").textContent = "";
+  scrim.classList.add("on");
+  sel.focus();
+}
+function syncModalVal() {
+  var k = document.getElementById("mField").value;
+  var d = RULE_DEFS.filter(function (x) { return x.key === k; })[0];
+  var inp = document.getElementById("mVal");
+  if (d.money) { inp.step = "1"; inp.max = ""; inp.value = S.budget[k]; }
+  else { inp.step = "1"; inp.max = "100"; inp.value = Math.round(S.budget[k] * 100); }
+}
+document.getElementById("mField").addEventListener("change", syncModalVal);
+document.getElementById("changeBudget").onclick = openModal;
+document.getElementById("mCancel").onclick = function () { scrim.classList.remove("on"); };
+scrim.addEventListener("click", function (e) { if (e.target === scrim) scrim.classList.remove("on"); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") scrim.classList.remove("on"); });
+
+document.getElementById("mSave").onclick = function () {
+  var err = document.getElementById("mErr"); err.textContent = "";
+  var k = document.getElementById("mField").value;
+  var d = RULE_DEFS.filter(function (x) { return x.key === k; })[0];
+  var raw = parseFloat(document.getElementById("mVal").value);
+  var reason = document.getElementById("mReason").value.trim();
+  if (!isFinite(raw) || raw < 0) { err.textContent = "Enter a number."; return; }
+  if (!d.money && raw > 100) { err.textContent = "A percentage cannot be over 100."; return; }
+  if (reason.length < 3) { err.textContent = "Write a reason. That is the point of the lock."; return; }
+  var nv = d.money ? r2(raw) : r2(raw / 100);
+  var old = S.budget[k];
+  if (nv === old) { err.textContent = "That is the current value."; return; }
+  S.budget[k] = nv;
+  S.budgetLog.push({
+    date: todayISO(), key: k, label: d.label,
+    from: d.money ? money(old) : Math.round(old * 100) + "%",
+    to: d.money ? money(nv) : Math.round(nv * 100) + "%",
+    reason: reason, seq: Date.now()
+  });
+  scrim.classList.remove("on");
+  commit();
+};
+
+/* ============================== boot ============================== */
+(function boot() {
+  try {
+    var th = localStorage.getItem("paycheck-theme");
+    if (th) document.documentElement.setAttribute("data-theme", th);
+  } catch (e) {}
+
+  var local = loadLocal();
+  if (local) merge(local);
+  document.getElementById("payDate").value = todayISO();
+  var np = nextPaydayOnOrAfter(todayISO());
+  document.getElementById("payAmt").placeholder = String(expectedCheck(np));
+  setMode("check");
+  render();
+  setSync("local", "this device");
+
+  // cross-device sync, if the viewer can run it
+  var settled = false;
+  var timer = setTimeout(function () {
+    if (!settled) { settled = true; setSync("local", "this device"); }
+  }, 10000);
+
+  if (window.claude && typeof window.claude.use === "function") {
+    Promise.all([window.claude.use("db"), window.claude.use("user")]).then(function (res) {
+      var db = res[0], user = res[1];
+      if (!db || !user) { if (!settled) { settled = true; clearTimeout(timer); setSync("local", "this device"); } return; }
+      return Promise.resolve(user.id()).then(function (id) {
+        myId = id;
+        dbDoc = db.collection("data/users/" + id).doc("plan");
+        return dbDoc.get();
+      }).then(function (remote) {
+        settled = true; clearTimeout(timer);
+        var rv = remote && remote.v === 1 ? remote : null;
+        if (rv && (!local || (rv.updatedAt || 0) > (local.updatedAt || 0))) {
+          merge(rv); saveLocal(); render();
+        } else if (local || !rv) {
+          S.updatedAt = S.updatedAt || Date.now();
+          dbDoc.set(JSON.parse(JSON.stringify(S)));
+        }
+        setSync("ok", "synced");
+        dbDoc.onSnapshot(function (doc) {
+          if (!doc || doc.v !== 1) return;
+          if ((doc.updatedAt || 0) > (S.updatedAt || 0)) { merge(doc); saveLocal(); render(); }
+        });
+      });
+    }).catch(function () {
+      if (!settled) { settled = true; clearTimeout(timer); setSync("local", "this device"); }
+    });
+  } else {
+    settled = true; clearTimeout(timer);
+  }
+})();
+</script>
+</body>
+</html>
