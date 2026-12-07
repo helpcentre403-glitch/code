@@ -63,3 +63,18 @@
     }
   }
 </style>
+{%- comment -%} Thermaknee only: price tag shows the dollar amount saved (compare-at minus price) instead of the percent. {%- endcomment -%}
+{%- assign tk_v = product.selected_or_first_available_variant -%}
+{%- if tk_v.compare_at_price > tk_v.price -%}
+{%- assign tk_saved = tk_v.compare_at_price | minus: tk_v.price | money_without_trailing_zeros -%}
+<script>
+(function(){
+  var t={{ tk_saved | json }}+' OFF';
+  {%- if request.locale.iso_code == 'es' -%}t='Ahorra '+{{ tk_saved | json }};{%- endif -%}
+  function set(){document.querySelectorAll('.price__badge-sale .nowrap').forEach(function(e){if(e.textContent!==t)e.textContent=t})}
+  set();document.addEventListener('DOMContentLoaded',set);
+  var root=document.querySelector('.product__info-container')||document.body;
+  new MutationObserver(set).observe(root,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+{%- endif -%}

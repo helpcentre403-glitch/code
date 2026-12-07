@@ -18,7 +18,7 @@ pre{margin:0;background:var(--code);border-top:1px solid var(--line);padding:14p
 <section class="blk"><div class="hd"><div><h2>1 · Cart error fix (new file)</h2><p>Theme > Edit code > Snippets > Add a new snippet named icon-discount, paste, Save</p></div><button type="button" class="cp" data-t="1">Copy code</button></div><pre id="code-1">{%- comment -%} The cart asks for &#x27;icon-discount&#x27;; the theme only has &#x27;ds-icon-discount&#x27;. This shows that icon. {%- endcomment -%}
 {%- render &#x27;ds-icon-discount&#x27; -%}
 </pre></section>
-<section class="blk"><div class="hd"><div><h2>2 · Stock line (Spanish added)</h2><p>Thermaknee template > Custom Liquid block with 'Only 20 left in stock' > replace all, Save</p></div><button type="button" class="cp" data-t="2">Copy code</button></div><pre id="code-2">&lt;div class=&quot;noyre-stock&quot;&gt;
+<section class="blk"><div class="hd"><div><h2>2 · Stock line + $50 OFF price tag</h2><p>Thermaknee template > Custom Liquid block with 'Only 20 left in stock' > replace all, Save</p></div><button type="button" class="cp" data-t="2">Copy code</button></div><pre id="code-2">&lt;div class=&quot;noyre-stock&quot;&gt;
   &lt;span class=&quot;noyre-stock__count&quot;&gt;
     &lt;span class=&quot;noyre-stock__dot&quot;&gt;&lt;/span&gt;
     {%- if request.locale.iso_code == &#x27;es&#x27; -%}
@@ -82,7 +82,23 @@ pre{margin:0;background:var(--code);border-top:1px solid var(--line);padding:14p
       font-size: 12px;
     }
   }
-&lt;/style&gt;</pre></section>
+&lt;/style&gt;
+{%- comment -%} Thermaknee only: price tag shows the dollar amount saved (compare-at minus price) instead of the percent. {%- endcomment -%}
+{%- assign tk_v = product.selected_or_first_available_variant -%}
+{%- if tk_v.compare_at_price &gt; tk_v.price -%}
+{%- assign tk_saved = tk_v.compare_at_price | minus: tk_v.price | money_without_trailing_zeros -%}
+&lt;script&gt;
+(function(){
+  var t={{ tk_saved | json }}+&#x27; OFF&#x27;;
+  {%- if request.locale.iso_code == &#x27;es&#x27; -%}t=&#x27;Ahorra &#x27;+{{ tk_saved | json }};{%- endif -%}
+  function set(){document.querySelectorAll(&#x27;.price__badge-sale .nowrap&#x27;).forEach(function(e){if(e.textContent!==t)e.textContent=t})}
+  set();document.addEventListener(&#x27;DOMContentLoaded&#x27;,set);
+  var root=document.querySelector(&#x27;.product__info-container&#x27;)||document.body;
+  new MutationObserver(set).observe(root,{childList:true,subtree:true,characterData:true});
+})();
+&lt;/script&gt;
+{%- endif -%}
+</pre></section>
 <section class="blk"><div class="hd"><div><h2>3 · Reviews line (Spanish added)</h2><p>Thermaknee template > Custom Liquid block with '583 verified reviews' (top) > replace all, Save</p></div><button type="button" class="cp" data-t="3">Copy code</button></div><pre id="code-3">&lt;style&gt;
   .noyre-reviews-small {
     display: flex;
