@@ -1,3 +1,4 @@
+{%- assign tk_es = false -%}{%- if request.locale.iso_code == 'es' -%}{%- assign tk_es = true -%}{%- endif -%}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
@@ -33,6 +34,16 @@ body:has(.cc-pdp) .product-form__submit:hover{background:#59678c!important;borde
 .cc-pdp-list li{display:flex;align-items:center;gap:8px;font-size:16px;color:#222;margin:0 0 6px;line-height:1.35}
 .cc-pdp-list svg{flex:0 0 18px;width:18px;height:18px}
 </style>
+{%- if tk_es -%}
+<div class="cc-pdp">
+  <p class="cc-pdp-sub">Masajeador de rodilla con calor, inalámbrico</p>
+  <ul class="cc-pdp-list">
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#6c7ba2" stroke-width="1.6"/><path d="M6 10.3l2.6 2.5L14 7.6" fill="none" stroke="#6c7ba2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>4 niveles de calor</li>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#6c7ba2" stroke-width="1.6"/><path d="M6 10.3l2.6 2.5L14 7.6" fill="none" stroke="#6c7ba2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>4 modos de vibración</li>
+    <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#6c7ba2" stroke-width="1.6"/><path d="M6 10.3l2.6 2.5L14 7.6" fill="none" stroke="#6c7ba2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Inalámbrico, recargable por USB-C</li>
+  </ul>
+</div>
+{%- else -%}
 <div class="cc-pdp">
   <p class="cc-pdp-sub">Cordless heated knee massager</p>
   <ul class="cc-pdp-list">
@@ -41,3 +52,4 @@ body:has(.cc-pdp) .product-form__submit:hover{background:#59678c!important;borde
     <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#6c7ba2" stroke-width="1.6"/><path d="M6 10.3l2.6 2.5L14 7.6" fill="none" stroke="#6c7ba2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Cordless, rechargeable by USB-C</li>
   </ul>
 </div>
+{%- endif -%}

@@ -1,3 +1,4 @@
+{%- assign tk_es = false -%}{%- if request.locale.iso_code == 'es' -%}{%- assign tk_es = true -%}{%- endif -%}
 {%- comment -%} Christmas sale countdown bar for the Thermaknee page. Set the real sale end below (store time zone is Chicago, -06:00). The bar hides itself once the sale has ended. {%- endcomment -%}
 {%- assign cc_sale_end = '2026-12-25T23:59:00-06:00' -%}
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
@@ -24,7 +25,19 @@
 .cc-xbar-sep{font-size:19px}
 }
 </style>
-<div class="cc-xbar" data-end="{{ cc_sale_end }}" role="timer" aria-live="off">
+{%- if tk_es -%}
+<div class="cc-xbar" data-lang="{{ request.locale.iso_code }}" data-end="{{ cc_sale_end }}" role="timer" aria-live="off">
+  <div class="cc-xbar-in">
+    <div class="cc-xbar-txt"><span class="cc-xbar-t">Venta de Navidad</span><span class="cc-xbar-s"><span class="cc-xbar-days">Termina en -- días</span><span class="cc-xbar-dot"> &middot; </span>Compra 1, el 2.º al 50%</span></div>
+    <div class="cc-xbar-clock" aria-label="Horas, minutos y segundos restantes">
+      <div class="cc-xbar-u"><b data-u="h">00</b><small>Hrs</small></div><span class="cc-xbar-sep">:</span>
+      <div class="cc-xbar-u"><b data-u="m">00</b><small>Min</small></div><span class="cc-xbar-sep">:</span>
+      <div class="cc-xbar-u"><b data-u="s">00</b><small>Seg</small></div>
+    </div>
+  </div>
+</div>
+{%- else -%}
+<div class="cc-xbar" data-lang="{{ request.locale.iso_code }}" data-end="{{ cc_sale_end }}" role="timer" aria-live="off">
   <div class="cc-xbar-in">
     <div class="cc-xbar-txt"><span class="cc-xbar-t">Christmas Sale</span><span class="cc-xbar-s"><span class="cc-xbar-days">Ends in -- days</span><span class="cc-xbar-dot"> &middot; </span>Buy 1, get 1 50% off</span></div>
     <div class="cc-xbar-clock" aria-label="Hours, minutes and seconds left after the days shown">
@@ -34,6 +47,7 @@
     </div>
   </div>
 </div>
+{%- endif -%}
 <script>
 (function(){
   if(window.__ccXbar)return;window.__ccXbar=1;
@@ -44,7 +58,7 @@
       var el=els[i],left=new Date(el.getAttribute('data-end')).getTime()-Date.now();
       if(!(left>0)){el.style.display='none';continue}
       var s=Math.floor(left/1000),d=Math.floor(s/86400),v={h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
-      for(var k in v){var b=el.querySelector('[data-u="'+k+'"]');if(b)b.textContent=pad(v[k])}var dl=el.querySelector('.cc-xbar-days');if(dl)dl.textContent=d>1?'Ends in '+d+' days':(d===1?'Ends in 1 day':'Ends today')
+      for(var k in v){var b=el.querySelector('[data-u="'+k+'"]');if(b)b.textContent=pad(v[k])}var dl=el.querySelector('.cc-xbar-days');if(dl)var es=el.getAttribute('data-lang')==='es';dl.textContent=es?(d>1?'Termina en '+d+' días':(d===1?'Termina en 1 día':'Termina hoy')):(d>1?'Ends in '+d+' days':(d===1?'Ends in 1 day':'Ends today'))
     }
   }
   tick();setInterval(tick,1000);

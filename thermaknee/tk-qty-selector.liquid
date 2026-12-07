@@ -1,3 +1,4 @@
+{%- assign tk_es = false -%}{%- if request.locale.iso_code == 'es' -%}{%- assign tk_es = true -%}{%- endif -%}
 {%- comment -%}
   Thermaknee quantity selector. Replaces the theme's Quantity selector block on the Thermaknee
   template only. Place it where the old Quantity selector was.
@@ -73,6 +74,48 @@
 .cc-qs-opt--sm .cc-qs-title,.cc-qs-opt--sm .cc-qs-price b{font-size:14.5px}.cc-qs-opt--sm .cc-qs-sub{font-size:12.5px}
 }
 </style>
+{%- if tk_es -%}
+<fieldset class="cc-qs" id="cc-qs" data-variant="{{ cc_v.id }}"{% if tk_xmas_on %} data-xmas="1"{% endif %}>
+  <legend>Elige cuántos Thermaknees</legend>
+
+  <label class="cc-qs-opt" data-qty="1">
+    <input type="radio" name="cc-qs-qty" value="1">
+    <div class="cc-qs-top">
+      <span class="cc-qs-dot" aria-hidden="true"></span>
+      <div class="cc-qs-main">
+        <div class="cc-qs-title">1 Thermaknee</div>
+        <div class="cc-qs-sub">Solo para ti</div>
+      </div>
+      <div class="cc-qs-price"><b>{{ cc_p1 | money }}</b>{%- if cc_c1 > cc_p1 -%}<s><span class="visually-hidden">Precio normal </span>{{ cc_c1 | money }}</s>{%- endif -%}</div>
+    </div>
+  </label>
+
+  <label class="cc-qs-opt" data-qty="2">
+    <input type="radio" name="cc-qs-qty" value="2" checked>
+    {%- if tk_half > 0 -%}<span class="cc-qs-badge">Mejor valor</span>{%- endif -%}
+    <div class="cc-qs-top">
+      <span class="cc-qs-dot" aria-hidden="true"></span>
+      <div class="cc-qs-main">
+        <div class="cc-qs-title">{%- if tk_half > 0 -%}Compra 1, el 2.º al 50%{%- else -%}2 Thermaknees{%- endif -%}</div>
+        <div class="cc-qs-sub">Uno para ti + uno para regalar{%- if tk_half > 0 -%}<span class="cc-qs-save">Ahorra {{ cc_save2 }}%</span>{%- endif -%}</div>
+      </div>
+      <div class="cc-qs-price"><b>{{ cc_p2 | money }}</b>{%- if cc_c2 > cc_p2 -%}<s><span class="visually-hidden">Precio normal </span>{{ cc_c2 | money }}</s>{%- endif -%}</div>
+    </div>
+  </label>
+
+  <label class="cc-qs-opt cc-qs-opt--sm" data-qty="3">
+    <input type="radio" name="cc-qs-qty" value="3">
+    <div class="cc-qs-top">
+      <span class="cc-qs-dot" aria-hidden="true"></span>
+      <div class="cc-qs-main">
+        <div class="cc-qs-title">3 Thermaknees</div>
+        <div class="cc-qs-sub">{%- if tk_half > 0 -%}Incluye la oferta del 2.º al 50%{%- else -%}Para toda la familia{%- endif -%}</div>
+      </div>
+      <div class="cc-qs-price"><b>{{ cc_p3 | money }}</b>{%- if cc_c3 > cc_p3 -%}<s><span class="visually-hidden">Precio normal </span>{{ cc_c3 | money }}</s>{%- endif -%}</div>
+    </div>
+  </label>
+</fieldset>
+{%- else -%}
 <fieldset class="cc-qs" id="cc-qs" data-variant="{{ cc_v.id }}"{% if tk_xmas_on %} data-xmas="1"{% endif %}>
   <legend>Choose how many Thermaknees</legend>
 
@@ -113,6 +156,7 @@
     </div>
   </label>
 </fieldset>
+{%- endif -%}
 <script>
 (function(){
   var box=document.getElementById('cc-qs');

@@ -1,0 +1,77 @@
+{%- comment -%}
+  Noyré language switch (snippet "noyre-lang", rendered at the top of <head> in layout/theme.liquid).
+
+  - A visitor whose phone or browser is set to Spanish is sent to the Spanish version (/es/...) on their
+    first page. Everyone else stays in English.
+  - Their choice from the EN | ES switch in the announcement bar is remembered (localStorage + cookie,
+    1 year) and always wins over the phone setting.
+  - A visitor who arrives on a Spanish link (/es/...) with no saved choice stays in Spanish.
+  - Does nothing until Spanish is published in Shopify (Settings > Languages), and never runs in the
+    theme editor or for search-engine and link-preview bots.
+{%- endcomment -%}
+{%- assign nl_has_es = false -%}
+{%- for nl_l in localization.available_languages -%}{%- if nl_l.iso_code == 'es' -%}{%- assign nl_has_es = true -%}{%- endif -%}{%- endfor -%}
+{%- if nl_has_es and request.design_mode != true -%}
+<script>
+(function(){
+  if(window.__noyreLang)return;window.__noyreLang=1;
+  var cur='{{ request.locale.iso_code }}'==='es'?'es':'en';
+  var KEY='noyre_lang';
+  function getPref(){
+    var p=null;try{p=localStorage.getItem(KEY)}catch(e){}
+    if(p!=='en'&&p!=='es'){var m=document.cookie.match(/(?:^|;\s*)noyre_lang=(en|es)/);p=m?m[1]:null}
+    return p;
+  }
+  function setPref(l){
+    try{localStorage.setItem(KEY,l)}catch(e){}
+    document.cookie='noyre_lang='+l+';path=/;max-age=31536000;SameSite=Lax';
+  }
+  function urlFor(l){
+    var p=location.pathname.replace(/^\/es(?=\/|$)/,'');if(!p)p='/';
+    if(l==='es')p='/es'+(p==='/'?'':p);
+    return p+location.search+location.hash;
+  }
+  var bot=/bot|crawl|spider|slurp|facebookexternalhit|preview|lighthouse/i.test(navigator.userAgent||'');
+  var editor=window.Shopify&&Shopify.designMode;
+  if(!bot&&!editor){
+    var pref=getPref(),go=null;
+    if(pref){if(pref!==cur)go=pref}
+    else if(cur==='en'){
+      var langs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+      if(/^es\b/i.test(langs[0]||''))go='es';
+    }
+    if(go){location.replace(urlFor(go));return}
+  }
+
+  // EN | ES switch, added to the right side of the announcement bar.
+  function addSwitch(){
+    var bars=document.querySelectorAll('.announcement-bar');
+    if(!bars.length||document.querySelector('.nl-sw'))return;
+    var bar=bars[0];
+    var sw=document.createElement('div');sw.className='nl-sw';sw.setAttribute('role','group');
+    sw.setAttribute('aria-label',cur==='es'?'Idioma':'Language');
+    [['en','EN','English'],['es','ES','Español']].forEach(function(o,i){
+      if(i){var s=document.createElement('span');s.textContent='|';s.setAttribute('aria-hidden','true');sw.appendChild(s)}
+      var a=document.createElement('a');a.href=urlFor(o[0]);a.textContent=o[1];a.lang=o[0];a.title=o[2];
+      if(o[0]===cur){a.className='is-on';a.setAttribute('aria-current','true')}
+      a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();setPref(o[0]);if(o[0]!==cur)location.href=urlFor(o[0])});
+      sw.appendChild(a);
+    });
+    bar.classList.add('nl-has-sw');bar.appendChild(sw);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addSwitch);else addSwitch();
+})();
+</script>
+<style>
+.announcement-bar.nl-has-sw{position:relative}
+.announcement-bar.nl-has-sw .page-width{padding-right:84px;padding-left:84px}
+.nl-sw{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:5px;font-size:12px;letter-spacing:.8px;line-height:1;z-index:2}
+.nl-sw a{color:inherit;text-decoration:none;opacity:.7;padding:6px 2px;font-weight:500}
+.nl-sw a.is-on{opacity:1;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.nl-sw span{opacity:.5}
+@media(max-width:749px){
+.announcement-bar.nl-has-sw .page-width{padding-right:66px;padding-left:12px}
+.nl-sw{right:8px;font-size:11px;gap:3px}
+}
+</style>
+{%- endif -%}

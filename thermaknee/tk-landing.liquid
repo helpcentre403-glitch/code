@@ -1,3 +1,4 @@
+{%- assign tk_es = false -%}{%- if request.locale.iso_code == 'es' -%}{%- assign tk_es = true -%}{%- endif -%}
 {%- comment -%}
   Thermaknee landing sections (below the product). Facts only from the Shopify product description.
   Step pictures: Shopify Files (uploaded Dec 3, 2026). Leave a URL empty to show that step without a picture.
@@ -98,6 +99,79 @@
 .cc-h2.tk-meet{font-size:40px}
 }
 </style>
+{%- if tk_es -%}
+<div class="cc-wrap">
+
+  <section class="cc-sec">
+    <div class="tk-hang">{%- if tk_xmas_on -%}<svg class="tk-stock" viewBox="0 0 100 140" aria-hidden="true"><defs><radialGradient id="tkva" cx="40%" cy="40%" r="75%"><stop offset="0" stop-color="#f3262d"/><stop offset=".55" stop-color="#dc141c"/><stop offset="1" stop-color="#a80c12"/></radialGradient><linearGradient id="tkfa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f7f2ea"/><stop offset="1" stop-color="#e2dacd"/></linearGradient><filter id="tkza" x="-10%" y="-25%" width="120%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs><g><path d="M41 22V10a5 5 0 0 1 10 0v12" fill="none" stroke="#d3141c" stroke-width="4" stroke-linecap="round"/><path d="M22 44H80V82C80 89 84 94 90 98 101 106 101 127 86 133 75 138 62 135 51 128L29 114C19 108 16 98 20 90 22 85 22 80 22 74Z" fill="url(#tkva)"/><path d="M24 50H78V56C60 59 42 59 24 56Z" fill="#7d080d" opacity=".25"/><g filter="url(#tkza)"><rect x="13" y="18" width="76" height="31" rx="7" fill="url(#tkfa)"/></g></g></svg>{%- endif -%}<h2 class="cc-h2 tk-center">Tres pasos, de principio a fin.</h2>{%- if tk_xmas_on -%}<svg class="tk-stock tk-stock--r" viewBox="0 0 100 140" aria-hidden="true"><defs><radialGradient id="tkvb" cx="40%" cy="40%" r="75%"><stop offset="0" stop-color="#f3262d"/><stop offset=".55" stop-color="#dc141c"/><stop offset="1" stop-color="#a80c12"/></radialGradient><linearGradient id="tkfb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f7f2ea"/><stop offset="1" stop-color="#e2dacd"/></linearGradient><filter id="tkzb" x="-10%" y="-25%" width="120%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs><g transform="translate(100 0) scale(-1 1)"><path d="M41 22V10a5 5 0 0 1 10 0v12" fill="none" stroke="#d3141c" stroke-width="4" stroke-linecap="round"/><path d="M22 44H80V82C80 89 84 94 90 98 101 106 101 127 86 133 75 138 62 135 51 128L29 114C19 108 16 98 20 90 22 85 22 80 22 74Z" fill="url(#tkvb)"/><path d="M24 50H78V56C60 59 42 59 24 56Z" fill="#7d080d" opacity=".25"/><g filter="url(#tkzb)"><rect x="13" y="18" width="76" height="31" rx="7" fill="url(#tkfb)"/></g></g></svg>{%- endif -%}</div>
+    <ol class="tk-steps">
+          <li>{%- if tk_s1 != blank -%}<div class="tk-ph"><img src="{{ tk_s1 }}&width=800" alt="Paso 1: colocar el Thermaknee" width="800" height="800" loading="lazy"></div>{%- endif -%}<span class="n">1</span><h3>Colócalo.</h3><p>Ajusta la banda alrededor de tu rodilla y abróchala bien. También sirve para el codo o el hombro.</p></li>
+          <li>{%- if tk_s2 != blank -%}<div class="tk-ph"><img src="{{ tk_s2 }}&width=800" alt="Paso 2: elegir el calor" width="800" height="800" loading="lazy"></div>{%- endif -%}<span class="n">2</span><h3>Elige el calor.</h3><p>Elige uno de los <strong>4 niveles de calor</strong>. La pantalla LED muestra tu ajuste.</p></li>
+          <li>{%- if tk_s3 != blank -%}<div class="tk-ph"><img src="{{ tk_s3 }}&width=800" alt="Paso 3: elegir la vibración" width="800" height="800" loading="lazy"></div>{%- endif -%}<span class="n">3</span><h3>Añade vibración.</h3><p>Elige uno de los <strong>4 modos de vibración</strong> y relájate.</p></li>
+    </ol>
+    <div class="tk-center"><a href="#" class="cc-btn cc-top">Empezar mi rutina</a></div>
+  </section>
+
+  <section class="cc-sec">
+    <div class="cc-grid">
+      <div>{%- if cc_m2 -%}<img class="cc-img" src="{{ cc_m2 | image_url: width: 1100 }}" alt="{{ cc_m2.alt | escape }}" width="1024" height="1024" loading="lazy">{%- endif -%}</div>
+      <div>
+        <h2 class="cc-h2">Calor que va contigo</h2>
+        <p class="cc-p">El Thermaknee es un masajeador con calor <strong>inalámbrico</strong> con una <strong>banda ajustable</strong>. Se adapta a tu rodilla y también sirve para el codo o el hombro.</p>
+        <p class="cc-p">Elige entre <strong>4 niveles de calor</strong> y <strong>4 modos de vibración</strong>, y revisa tu ajuste en la pantalla LED fácil de leer.</p>
+        <p class="cc-p">Se recarga por <strong>USB-C</strong>, así que puedes usarlo en casa, en la oficina o de viaje.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cc-sec cc-sec--narrow">
+    <h2 class="cc-h2">El Thermaknee <span class="cc-ul">de un vistazo</span></h2>
+    <div class="cc-table">
+      {%- assign cc_check = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="#6c7ba2" stroke-width="1.5"/><path d="M6.3 10.2l2.4 2.3 5-5" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>' -%}
+      <div class="cc-row"><span>{{ cc_check }}Calor</span><span>4 niveles</span></div>
+      <div class="cc-row"><span>{{ cc_check }}Vibración</span><span>4 modos</span></div>
+      <div class="cc-row"><span>{{ cc_check }}Pantalla</span><span>Pantalla LED</span></div>
+      <div class="cc-row"><span>{{ cc_check }}Energía</span><span>Inalámbrico, recargable por USB-C</span></div>
+      <div class="cc-row"><span>{{ cc_check }}Ajuste</span><span>Banda ajustable</span></div>
+      <div class="cc-row"><span>{{ cc_check }}Úsalo en</span><span>Rodilla, codo u hombro</span></div>
+    </div>
+    <div class="tk-center" style="margin-top:28px"><a href="#" class="cc-btn cc-top">Consigue el Thermaknee</a></div>
+  </section>
+
+  <section class="cc-sec cc-sec--narrow">
+    <div class="cc-note">
+      <svg viewBox="0 0 34 34" fill="none" stroke="#6c7ba2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3.6 2.6 4.4-.3 1.4 4.2 3.6 2.6-1.4 4.2 1.4 4.2-3.6 2.6-1.4 4.2-4.4-.3L17 32l-3.6-2.6-4.4.3-1.4-4.2-3.6-2.6 1.4-4.2-1.4-4.2 3.6-2.6 1.4-4.2 4.4.3z"/><path d="M12 17.2l3.4 3.2 6.6-6.8"/></svg>
+      <div><h3>Devoluciones en 30 días</h3><p>Envío gratis en tu pedido. Los artículos elegibles se pueden devolver dentro de 30 días a cambio de crédito en la tienda por el monto que pagaste.</p></div>
+    </div>
+  </section>
+
+  <section class="cc-sec cc-sec--narrow cc-faq">
+    <h2 class="cc-h2">Preguntas</h2>
+    <details><summary>¿Es inalámbrico?</summary><p>Sí. El Thermaknee es inalámbrico y se recarga por USB-C.</p></details>
+    <details><summary>¿Cuántos niveles de calor tiene?</summary><p>Cuatro, para que elijas el calor que más te guste.</p></details>
+    <details><summary>¿Vibra?</summary><p>Sí. Tiene cuatro modos de vibración para un masaje suave.</p></details>
+    <details><summary>¿Puedo usarlo en otras zonas?</summary><p>Sí. La banda ajustable se adapta a tu rodilla y también sirve para el codo o el hombro.</p></details>
+    <details><summary>¿Cómo veo mi ajuste?</summary><p>Lo muestra la pantalla LED fácil de leer.</p></details>
+    <details><summary>¿Dónde puedo usarlo?</summary><p>En casa, en la oficina o de viaje.</p></details>
+    <details><summary>¿Cuánto tarda el envío?</summary><p>La entrega estimada es de 6 a 8 días.</p></details>
+    <details><summary>¿Y si no es para mí?</summary><p>Los artículos elegibles se pueden devolver dentro de 30 días a cambio de crédito en la tienda por el monto que pagaste.</p></details>
+  </section>
+
+  <section class="cc-sec cc-cta" style="max-width:none">
+    {%- if tk_xmas_on -%}<span class="tk-flake" style="left:6%;top:18%;width:26px;height:26px"><svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2M3.6 10.3l3.3-.9-.9-3.3M20.4 13.7l-3.3.9.9 3.3M3.6 13.7l3.3.9-.9 3.3M20.4 10.3l-3.3-.9.9-3.3"/></g></svg></span><span class="tk-flake" style="left:14%;top:68%;width:16px;height:16px"><svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2M3.6 10.3l3.3-.9-.9-3.3M20.4 13.7l-3.3.9.9 3.3M3.6 13.7l3.3.9-.9 3.3M20.4 10.3l-3.3-.9.9-3.3"/></g></svg></span><span class="tk-flake" style="left:24%;top:30%;width:12px;height:12px"><svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2M3.6 10.3l3.3-.9-.9-3.3M20.4 13.7l-3.3.9.9 3.3M3.6 13.7l3.3.9-.9 3.3M20.4 10.3l-3.3-.9.9-3.3"/></g></svg></span><span class="tk-flake" style="left:78%;top:22%;width:18px;height:18px"><svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2M3.6 10.3l3.3-.9-.9-3.3M20.4 13.7l-3.3.9.9 3.3M3.6 13.7l3.3.9-.9 3.3M20.4 10.3l-3.3-.9.9-3.3"/></g></svg></span><span class="tk-flake" style="left:88%;top:62%;width:28px;height:28px"><svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2M3.6 10.3l3.3-.9-.9-3.3M20.4 13.7l-3.3.9.9 3.3M3.6 13.7l3.3.9-.9 3.3M20.4 10.3l-3.3-.9.9-3.3"/></g></svg></span><span class="tk-flake" style="left:70%;top:78%;width:12px;height:12px"><svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2M3.6 10.3l3.3-.9-.9-3.3M20.4 13.7l-3.3.9.9 3.3M3.6 13.7l3.3.9-.9 3.3M20.4 10.3l-3.3-.9.9-3.3"/></g></svg></span><span class="tk-flake" style="left:94%;top:14%;width:12px;height:12px"><svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2M3.6 10.3l3.3-.9-.9-3.3M20.4 13.7l-3.3.9.9 3.3M3.6 13.7l3.3.9-.9 3.3M20.4 10.3l-3.3-.9.9-3.3"/></g></svg></span><span class="tk-flake" style="left:40%;top:84%;width:14px;height:14px"><svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.8L12 6l2.5-2.2M9.5 20.2L12 18l2.5 2.2M3.6 10.3l3.3-.9-.9-3.3M20.4 13.7l-3.3.9.9 3.3M3.6 13.7l3.3.9-.9 3.3M20.4 10.3l-3.3-.9.9-3.3"/></g></svg></span><svg class="tk-string" viewBox="0 0 420 34" aria-hidden="true"><path d="M4 8 Q12.0 24 20 8 Q39.0 24 58 8 Q77.0 24 96 8 Q115.0 24 134 8 Q153.0 24 172 8 Q191.0 24 210 8 Q229.0 24 248 8 Q267.0 24 286 8 Q305.0 24 324 8 Q343.0 24 362 8 Q381.0 24 400 8 Q408.0 24 416 8" fill="none" stroke="#1f3326" stroke-width="1.3"/><g class="tk-bulb" transform="translate(20 8) rotate(-14) scale(.72)"><path fill="#e63b2e" stroke="#1d1d1d" stroke-width="1.1" d="M-3.6 4.4C-6.4 9-5.7 14.3 0 18.5 5.7 14.3 6.4 9 3.6 4.4Z" style="filter:drop-shadow(0 0 2.5px #e63b2e)"/><ellipse cx="-1.7" cy="9.4" rx="1.05" ry="2.5" fill="#fff" opacity=".55"/><rect x="-2.7" y="-.2" width="5.4" height="5" rx="1" fill="#2c4a35" stroke="#14231a" stroke-width=".8"/></g><g class="tk-bulb" transform="translate(58 8) rotate(0) scale(.72)"><path fill="#f7c531" stroke="#1d1d1d" stroke-width="1.1" d="M-3.6 4.4C-6.4 9-5.7 14.3 0 18.5 5.7 14.3 6.4 9 3.6 4.4Z" style="filter:drop-shadow(0 0 2.5px #f7c531)"/><ellipse cx="-1.7" cy="9.4" rx="1.05" ry="2.5" fill="#fff" opacity=".55"/><rect x="-2.7" y="-.2" width="5.4" height="5" rx="1" fill="#2c4a35" stroke="#14231a" stroke-width=".8"/></g><g class="tk-bulb" transform="translate(96 8) rotate(14) scale(.72)"><path fill="#2fa84f" stroke="#1d1d1d" stroke-width="1.1" d="M-3.6 4.4C-6.4 9-5.7 14.3 0 18.5 5.7 14.3 6.4 9 3.6 4.4Z" style="filter:drop-shadow(0 0 2.5px #2fa84f)"/><ellipse cx="-1.7" cy="9.4" rx="1.05" ry="2.5" fill="#fff" opacity=".55"/><rect x="-2.7" y="-.2" width="5.4" height="5" rx="1" fill="#2c4a35" stroke="#14231a" stroke-width=".8"/></g><g class="tk-bulb" transform="translate(134 8) rotate(-14) scale(.72)"><path fill="#2b7fd4" stroke="#1d1d1d" stroke-width="1.1" d="M-3.6 4.4C-6.4 9-5.7 14.3 0 18.5 5.7 14.3 6.4 9 3.6 4.4Z" style="filter:drop-shadow(0 0 2.5px #2b7fd4)"/><ellipse cx="-1.7" cy="9.4" rx="1.05" ry="2.5" fill="#fff" opacity=".55"/><rect x="-2.7" y="-.2" width="5.4" height="5" rx="1" fill="#2c4a35" stroke="#14231a" stroke-width=".8"/></g><g class="tk-bulb" transform="translate(172 8) rotate(0) scale(.72)"><path fill="#26b3a6" stroke="#1d1d1d" stroke-width="1.1" d="M-3.6 4.4C-6.4 9-5.7 14.3 0 18.5 5.7 14.3 6.4 9 3.6 4.4Z" style="filter:drop-shadow(0 0 2.5px #26b3a6)"/><ellipse cx="-1.7" cy="9.4" rx="1.05" ry="2.5" fill="#fff" opacity=".55"/><rect x="-2.7" y="-.2" width="5.4" height="5" rx="1" fill="#2c4a35" stroke="#14231a" stroke-width=".8"/></g><g class="tk-bulb" transform="translate(210 8) rotate(14) scale(.72)"><path fill="#e63b2e" stroke="#1d1d1d" stroke-width="1.1" d="M-3.6 4.4C-6.4 9-5.7 14.3 0 18.5 5.7 14.3 6.4 9 3.6 4.4Z" style="filter:drop-shadow(0 0 2.5px #e63b2e)"/><ellipse cx="-1.7" cy="9.4" rx="1.05" ry="2.5" fill="#fff" opacity=".55"/><rect x="-2.7" y="-.2" width="5.4" height="5" rx="1" fill="#2c4a35" stroke="#14231a" stroke-width=".8"/></g><g class="tk-bulb" transform="translate(248 8) rotate(-14) scale(.72)"><path fill="#f7c531" stroke="#1d1d1d" stroke-width="1.1" d="M-3.6 4.4C-6.4 9-5.7 14.3 0 18.5 5.7 14.3 6.4 9 3.6 4.4Z" style="filter:drop-shadow(0 0 2.5px #f7c531)"/><ellipse cx="-1.7" cy="9.4" rx="1.05" ry="2.5" fill="#fff" opacity=".55"/><rect x="-2.7" y="-.2" width="5.4" height="5" rx="1" fill="#2c4a35" stroke="#14231a" stroke-width=".8"/></g><g class="tk-bulb" transform="translate(286 8) rotate(0) scale(.72)"><path fill="#2fa84f" stroke="#1d1d1d" stroke-width="1.1" d="M-3.6 4.4C-6.4 9-5.7 14.3 0 18.5 5.7 14.3 6.4 9 3.6 4.4Z" style="filter:drop-shadow(0 0 2.5px #2fa84f)"/><ellipse cx="-1.7" cy="9.4" rx="1.05" ry="2.5" fill="#fff" opacity=".55"/><rect x="-2.7" y="-.2" width="5.4" height="5" rx="1" fill="#2c4a35" stroke="#14231a" stroke-width=".8"/></g><g class="tk-bulb" transform="translate(324 8) rotate(14) scale(.72)"><path fill="#2b7fd4" stroke="#1d1d1d" stroke-width="1.1" d="M-3.6 4.4C-6.4 9-5.7 14.3 0 18.5 5.7 14.3 6.4 9 3.6 4.4Z" style="filter:drop-shadow(0 0 2.5px #2b7fd4)"/><ellipse cx="-1.7" cy="9.4" rx="1.05" ry="2.5" fill="#fff" opacity=".55"/><rect x="-2.7" y="-.2" width="5.4" height="5" rx="1" fill="#2c4a35" stroke="#14231a" stroke-width=".8"/></g><g class="tk-bulb" transform="translate(362 8) rotate(-14) scale(.72)"><path fill="#26b3a6" stroke="#1d1d1d" stroke-width="1.1" d="M-3.6 4.4C-6.4 9-5.7 14.3 0 18.5 5.7 14.3 6.4 9 3.6 4.4Z" style="filter:drop-shadow(0 0 2.5px #26b3a6)"/><ellipse cx="-1.7" cy="9.4" rx="1.05" ry="2.5" fill="#fff" opacity=".55"/><rect x="-2.7" y="-.2" width="5.4" height="5" rx="1" fill="#2c4a35" stroke="#14231a" stroke-width=".8"/></g><g class="tk-bulb" transform="translate(400 8) rotate(0) scale(.72)"><path fill="#e63b2e" stroke="#1d1d1d" stroke-width="1.1" d="M-3.6 4.4C-6.4 9-5.7 14.3 0 18.5 5.7 14.3 6.4 9 3.6 4.4Z" style="filter:drop-shadow(0 0 2.5px #e63b2e)"/><ellipse cx="-1.7" cy="9.4" rx="1.05" ry="2.5" fill="#fff" opacity=".55"/><rect x="-2.7" y="-.2" width="5.4" height="5" rx="1" fill="#2c4a35" stroke="#14231a" stroke-width=".8"/></g></svg>{%- endif -%}
+    <h2 class="cc-h2 tk-meet">Conoce el Thermaknee.</h2>
+    <p class="cc-p">Inalámbrico. 4 niveles de calor. 4 modos de vibración.</p>
+    <a href="#" class="cc-btn cc-top">Consigue el Thermaknee por {{ product.selected_or_first_available_variant.price | money_without_trailing_zeros }}</a>
+  </section>
+  <div class="cc-strip">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>Envío gratis</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Entrega en 6–8 días</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>Devoluciones en 30 días</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="#6c7ba2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pago seguro</span>
+  </div>
+
+</div>
+{%- else -%}
 <div class="cc-wrap">
 
   <section class="cc-sec">
@@ -169,6 +243,7 @@
   </div>
 
 </div>
+{%- endif -%}
 <script>
 (function(){
   document.querySelectorAll('.cc-top').forEach(function(a){
