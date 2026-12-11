@@ -1,0 +1,12 @@
+Do NOT use any Shopify theme tools or the API, and do NOT publish anything. Work in the Shopify admin only. Do these jobs IN ORDER and tell me after each one. The Avada app is not installed, so use the already-installed app "AOV.ai Free Gift & BXGY" instead.
+
+JOB 1 - Free gift rule in AOV.ai Free Gift & BXGY. Make ONE rule, ACTIVE (not draft), end date Dec 25, 2026 11:59 PM Central:
+- Trigger product: "Noyre Thermaknee" (noyre-cordless-heated-knee-massager).
+- If the cart has exactly 1 Thermaknee: automatically add 1 FREE "Noyre Knee Comfort & Warmth Guide (PDF)".
+- If the cart has 2 or more Thermaknees: automatically add 1 FREE each of "Noyre Compression Knee Sleeve", "Noyre Warming Massage Gel" and "Noyre Knee Comfort & Warmth Guide (PDF)". Gifts must be added to the cart automatically (no button, no code needed).
+- If the Thermaknee is removed, the gifts must leave the cart or be charged full price. Bought alone, each product keeps its normal price ($30 sleeve, $20 gel, $15 PDF).
+- Do NOT edit, pause or delete any Shopify discount, especially "Buy 1 Get 1 50% Off" and CHRISTMAS10. If the app asks to create a Shopify discount for the gifts, tell me what it will create BEFORE saving.
+- Do NOT show or use any discount code. Do not touch other apps.
+When done, tell me the exact rule settings you saved. STOP here and wait for my "go" before Job 2.
+
+JOB 2 - Gifts box on the Thermaknee page (only after I say go). Online Store > Themes > Customize > Products > the Thermaknee template. Find the custom liquid block with ID custom_liquid_kAjkm6 (right under the quantity picker; it is currently off). Open https://claude.ai/artifact/8tpAz9uXSUy2Roeaw9fMmG and click Copy code on "1 - Free gifts block". Replace ALL the code in that block with the copied code, turn the block ON, and Save. Change nothing else. Do NOT publish the theme.
