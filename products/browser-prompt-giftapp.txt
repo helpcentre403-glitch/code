@@ -1,10 +1,16 @@
-Do NOT install anything yet, do NOT use any Shopify theme tools or the API, and do NOT publish anything. Research only, in the Shopify App Store.
+Do NOT use any Shopify theme tools or the API, and do NOT publish any theme. Work in the Shopify admin and the Shopify App Store.
 
-Goal: find a free-gift app for the Noyre store (Basic plan) that can do ALL of this:
-1. When a cart has 2 or more of the product "Noyre Thermaknee", automatically add 3 gift products to the cart (Compression Knee Sleeve, Warming Massage Gel, Knee Comfort & Warmth Guide PDF) at $0.
-2. When the cart has 1 Thermaknee, add only the PDF guide for free.
-3. If the shopper reduces the Thermaknees, the gifts go back to their normal price or are removed.
-4. It must work together with the existing automatic discount "Buy 1 Get 1 50% Off" on the Thermaknee and the CHRISTMAS10 order discount, without removing either.
-5. Works on the Basic plan, supports Spanish, and has good reviews.
+Goal for the Noyre store (Basic plan): free gifts on the product "Noyre Thermaknee" that work TOGETHER with its existing deal "Buy 1 Get 1 50% Off" (do not change, pause or delete that discount or the CHRISTMAS10 discount).
+Rules the app must follow:
+1. Cart has 2 or more Thermaknees: automatically add and make FREE these 3 products: Noyre Compression Knee Sleeve, Noyre Warming Massage Gel, Noyre Knee Comfort & Warmth Guide (PDF). One of each.
+2. Cart has exactly 1 Thermaknee: only the PDF guide is free (added automatically).
+3. If the shopper lowers the Thermaknees below the rule, the gifts go back to full price (sleeve $30, gel $20, PDF $15) or are removed.
+4. The gifts are bought alone at full price when no Thermaknee is in the cart.
+5. Works with Spanish (the store has /es). Prices must be real: the gifts keep their normal price on their own pages.
 
-Give me 3 candidates with: name, monthly price, free trial, whether it uses Shopify Functions, number of reviews and rating, and anything that conflicts with the goals above. Tell me which one you recommend and why. Do not install or change anything.
+Steps:
+A. Search the Shopify App Store for a "free gift" / "gift with purchase" app that can do 1-4 alongside an existing automatic discount. Prefer apps with a FREE plan or a free trial that does not need a card.
+B. Pick the best one. If it costs money with no free plan or free trial, STOP, do not install, and tell me the name, price and why.
+C. If it is free or has a free trial, install it and set up the rule above. Do not enable anything for other products.
+D. Do not publish or change the theme. If the app needs an app embed or theme extension turned on, tell me the exact step and wait for my yes.
+E. Report: app name, price, exactly what you set up, and anything you could not do.
