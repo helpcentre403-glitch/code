@@ -4,7 +4,9 @@
   template only. Place it where the old Quantity selector was.
 
   What it does: sets the quantity (1, 2 or 3) on the product form, so Add to cart adds that many.
-  No gifts on this product. It still fires "cc:qty" in case a gifts banner is added later.
+  Free gifts (tk-gifts block): with 1 Thermaknee the PDF guide is added to the cart; with 2 or more the
+  sleeve and the gel are added too. They are added before the Thermaknees when the shopper clicks Add to cart,
+  once each, and are made free by automatic discounts. Fires "cc:qty" so the gifts banner can lock/unlock.
 
   Prices come from Shopify (price and compare-at price). The deal prices follow the active automatic
   discount "Buy 1, Get 1 50% Off (Knee Massager)": one unit at half price when 2 or more are in the cart
@@ -27,6 +29,11 @@
 {%- assign cc_c3 = cc_c1 | times: 3 -%}
 {%- assign cc_base2 = cc_p1 | times: 2 -%}
 {%- assign cc_save2 = tk_half | times: 100.0 | divided_by: cc_base2 | round -%}
+{%- assign tk_g1 = all_products['noyre-compression-knee-sleeve'] -%}{%- assign tk_g2 = all_products['noyre-warming-massage-gel'] -%}{%- assign tk_g3 = all_products['noyre-knee-comfort-warmth-guide-pdf'] -%}
+{%- assign tk_g1v = false -%}{%- assign tk_g2v = false -%}{%- assign tk_g3v = false -%}
+{%- if tk_g1 != blank and tk_g1.available and tk_now < tk_end -%}{%- assign tk_g1v = tk_g1.selected_or_first_available_variant.id -%}{%- endif -%}
+{%- if tk_g2 != blank and tk_g2.available and tk_now < tk_end -%}{%- assign tk_g2v = tk_g2.selected_or_first_available_variant.id -%}{%- endif -%}
+{%- if tk_g3 != blank and tk_g3.available and tk_now < tk_end -%}{%- assign tk_g3v = tk_g3.selected_or_first_available_variant.id -%}{%- endif -%}
 <style>
 .cc-qs{margin:14px 0 6px;border:0;padding:0;font-family:'DM Sans',sans-serif}
 .cc-qs legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -75,7 +82,7 @@
 }
 </style>
 {%- if tk_es -%}
-<fieldset class="cc-qs" id="cc-qs" data-variant="{{ cc_v.id }}"{% if tk_xmas_on %} data-xmas="1"{% endif %}>
+<fieldset class="cc-qs" id="cc-qs" data-variant="{{ cc_v.id }}"{% if tk_g1v %} data-sleeve="{{ tk_g1v }}"{% endif %}{% if tk_g2v %} data-gel="{{ tk_g2v }}"{% endif %}{% if tk_g3v %} data-pdf="{{ tk_g3v }}"{% endif %}{% if tk_xmas_on %} data-xmas="1"{% endif %}>
   <legend>Elige cuántos Thermaknees</legend>
 
   <label class="cc-qs-opt" data-qty="1">
@@ -116,7 +123,7 @@
   </label>
 </fieldset>
 {%- else -%}
-<fieldset class="cc-qs" id="cc-qs" data-variant="{{ cc_v.id }}"{% if tk_xmas_on %} data-xmas="1"{% endif %}>
+<fieldset class="cc-qs" id="cc-qs" data-variant="{{ cc_v.id }}"{% if tk_g1v %} data-sleeve="{{ tk_g1v }}"{% endif %}{% if tk_g2v %} data-gel="{{ tk_g2v }}"{% endif %}{% if tk_g3v %} data-pdf="{{ tk_g3v }}"{% endif %}{% if tk_xmas_on %} data-xmas="1"{% endif %}>
   <legend>Choose how many Thermaknees</legend>
 
   <label class="cc-qs-opt" data-qty="1">
@@ -231,11 +238,33 @@
   box.addEventListener('change',sync);
   sync();
   document.addEventListener('DOMContentLoaded',sync);
-  // Whatever submits the form or clicks Add to cart, make sure it carries the selected quantity.
+  // Free gifts: PDF with 1 Thermaknee; sleeve + gel + PDF with 2 or more. Added before the Thermaknees, once each.
+  function giftsFor(q){
+    var g=[box.dataset.pdf];
+    if(q>=2){g.push(box.dataset.sleeve,box.dataset.gel)}
+    return g.filter(Boolean).map(Number);
+  }
+  var pass=false;
   document.addEventListener('click',function(e){
     var f=form();if(!f)return;
     var btn=e.target.closest&&e.target.closest('[type="submit"][name="add"]');
-    if(btn&&btn.form===f)setFormQty(qty());
+    if(!btn||btn.form!==f)return;
+    var q=qty();setFormQty(q);
+    if(pass)return;
+    var want=giftsFor(q);
+    if(!want.length)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(btn.__ccBusy)return;btn.__ccBusy=1;btn.classList.add('loading');
+    function go(){
+      btn.__ccBusy=0;btn.classList.remove('loading');
+      pass=true;try{btn.click()}finally{pass=false}
+    }
+    fetch('/cart.js',{headers:{Accept:'application/json'}}).then(function(r){return r.json()}).then(function(cart){
+      var have=cart.items.map(function(i){return i.variant_id});
+      var items=want.filter(function(id){return have.indexOf(id)<0}).map(function(id){return{id:id,quantity:1,properties:{_gift:'Thermaknee'}}});
+      if(!items.length)return;
+      return fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({items:items})});
+    }).catch(function(){}).then(go);
   },true);
   document.addEventListener('submit',function(e){if(e.target===form())setFormQty(qty())},true);
 })();
