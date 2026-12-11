@@ -1,0 +1,8 @@
+Do NOT use any Shopify theme tools or the API, and do NOT publish anything. Do these 2 jobs in the Shopify admin only, then tell me when each is done.
+
+JOB 1 - Avada Free Gift app (already installed). Make ONE active rule for the product "Noyre Thermaknee":
+- If the cart has 1 Thermaknee: automatically add 1 free "Noyre Knee Comfort & Warmth Guide (PDF)".
+- If the cart has 2 or more Thermaknees: automatically add 1 free each of "Noyre Compression Knee Sleeve", "Noyre Warming Massage Gel" and "Noyre Knee Comfort & Warmth Guide (PDF)".
+- Make sure the rule is ACTIVE (not draft) and does not change or remove the discount "Buy 1 Get 1 50% Off" or the CHRISTMAS10 discount.
+
+JOB 2 - Gifts box on the Thermaknee page. Open Online Store > Themes > Customize > Products > the Thermaknee template. Find the custom liquid block with the ID custom_liquid_kAjkm6 (right under the quantity picker; it is currently off). Open this page and click Copy code on "1 - Free gifts block": https://claude.ai/artifact/8tpAz9uXSUy2Roeaw9fMmG . Replace ALL the code in that block with the copied code, turn the block ON, and Save. Do not change anything else. Do NOT publish the theme.
