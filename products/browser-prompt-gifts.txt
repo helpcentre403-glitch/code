@@ -1,0 +1,7 @@
+Do NOT use any Shopify theme tools or the API, and do NOT publish anything. Work only in the Shopify admin theme editor for the live theme, and only on the Thermaknee product template (Online Store > Themes > Customize > Products > Thermaknee).
+
+Open this page with the two code blocks and Copy buttons: https://claude.ai/artifact/8tpAz9uXSUy2Roeaw9fMmG
+
+1. Find the custom liquid block with the ID custom_liquid_kAjkm6 (it is turned off and sits right under the quantity selector). Replace ALL of its code with "1 · Free gifts block" from that page, then turn the block ON.
+2. Find the custom liquid block custom_liquid_epXHig (the Thermaknee quantity selector). Replace ALL of its code with "2 · Quantity selector (updated)" from that page.
+3. Do not change any other block or any other template. Save the theme editor changes as a draft/preview only and tell me when done. Do NOT publish.
